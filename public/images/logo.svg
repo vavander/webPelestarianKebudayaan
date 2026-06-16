@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#C7A252" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- top peak -->
+  <path d="M32 6 L41 15 M32 6 L23 15" />
+  <!-- central interlocking diamond (knot) -->
+  <path d="M32 13 L45 26 L32 39 L19 26 Z" />
+  <path d="M32 21 L40 29 M32 21 L24 29 M24 33 L32 41 L40 33" />
+  <!-- shield body -->
+  <path d="M13 23 V41 C13 50 21 55 32 60 C43 55 51 50 51 41 V23" />
+  <!-- wing flares -->
+  <path d="M21 24 C16 30 16 39 23 46" />
+  <path d="M43 24 C48 30 48 39 41 46" />
+  <!-- base point -->
+  <path d="M28 52 Q32 58 36 52" />
+</svg>

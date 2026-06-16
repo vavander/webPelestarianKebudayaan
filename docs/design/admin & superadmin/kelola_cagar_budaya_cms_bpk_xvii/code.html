@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kelola Cagar Budaya | BPK XVII</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-dim": "#dadada",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#e4e2e2",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-background": "#1a1c1c",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-secondary-container": "#785a0f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#ffdf9f",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary": "#775a0e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#e9c16e",
+                        "on-secondary-fixed": "#261a00",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "heritage-gold-deep": "#A3823E",
+                        "primary": "#000000",
+                        "error-accent": "#E21D41",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c7c7",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "section-alt": "#F7F7F7",
+                        "border-subtle": "#E6E6E6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "tertiary-container": "#1b1c1c",
+                        "surface-tint": "#5f5e5e",
+                        "secondary-container": "#fed57f",
+                        "primary-fixed": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary-container": "#858383",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-tertiary-container": "#848483",
+                        "outline": "#747878",
+                        "surface-container": "#eeeeee",
+                        "background": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "120px",
+                        "stack-md": "40px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "container-max": "1440px",
+                        "stack-lg": "80px",
+                        "margin-tablet": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "nav-link": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "nav-link": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .active-tab-indicator {
+            position: relative;
+        }
+        .active-tab-indicator::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #A3823E;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopNavBar Navigation Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-tertiary/80 backdrop-blur-md dark:bg-tertiary/90 border-b border-outline-variant/10">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-tertiary uppercase tracking-wider">BPK XVII</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors duration-300" href="#">Beranda</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors duration-300" href="#">Jelajahi Warisan</a>
+<a class="font-nav-link text-nav-link text-secondary border-b-2 border-heritage-gold-deep pb-1" href="#">Cagar Budaya</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors duration-300" href="#">OPK</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors duration-300" href="#">Tentang Kami</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors duration-300" href="#">Kontak</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-tertiary hover:text-secondary transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-heritage-gold-deep flex items-center justify-center text-white font-bold text-xs">AD</div>
+</div>
+</header>
+<main class="pt-20 px-margin-desktop pb-stack-lg">
+<!-- Page Header & Action Bar -->
+<div class="mt-stack-md flex flex-col gap-8">
+<div class="flex justify-between items-end border-b-2 border-heritage-gold-deep pb-4">
+<div>
+<span class="font-label-caps text-label-caps text-heritage-gold-deep block mb-2">ADMINISTRASI ARSIP</span>
+<h1 class="font-headline-xl text-headline-xl">Kelola Cagar Budaya</h1>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 font-label-caps text-label-caps flex items-center gap-2 hover:bg-heritage-gold-deep transition-colors duration-300">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                    TAMBAH CAGAR BUDAYA
+                </button>
+</div>
+<!-- Filter & Search Row -->
+<div class="flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-low p-4">
+<div class="flex gap-4">
+<button class="font-label-caps text-label-caps px-4 py-2 bg-primary text-on-primary">SEMUA</button>
+<button class="font-label-caps text-label-caps px-4 py-2 border border-outline text-on-surface hover:bg-surface-variant transition-colors">PUBLISHED</button>
+<button class="font-label-caps text-label-caps px-4 py-2 border border-outline text-on-surface hover:bg-surface-variant transition-colors">DRAFT</button>
+</div>
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-transparent border-b border-outline focus:border-heritage-gold-deep focus:ring-0 outline-none transition-colors font-body-md" placeholder="Cari cagar budaya..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Table Content -->
+<div class="mt-8 overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-subtle bg-surface-container-low">
+<th class="py-4 px-4 font-label-caps text-label-caps text-outline">THUMBNAIL</th>
+<th class="py-4 px-4 font-label-caps text-label-caps text-outline">NAMA CAGAR BUDAYA</th>
+<th class="py-4 px-4 font-label-caps text-label-caps text-outline">LOKASI</th>
+<th class="py-4 px-4 font-label-caps text-label-caps text-outline">STATUS</th>
+<th class="py-4 px-4 font-label-caps text-label-caps text-outline">TANGGAL DIBUAT</th>
+<th class="py-4 px-4 font-label-caps text-label-caps text-outline text-right">AKSI</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<div class="w-20 h-12 bg-surface-dim overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img alt="Borobudur Temple" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A majestic, high-contrast aerial photograph of the Borobudur temple in Indonesia during the golden hour. The ancient stone stupas are bathed in warm, directional light, creating long, dramatic shadows that emphasize the intricate architectural details. The atmosphere is serene and timeless, presented in a premium digital museum style with a refined, earthy color palette of deep grays and sun-kissed gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvnWCwzCF3ye9KdPpYaJ9gFMJLwwU52rAAA4BjTXPPZyBtaV2BxNmqpHWcbvIPPxtXwbADciy-5XNtMdrIPfZajGiDMpl1J1f97Lyt8YkpQ63bf6iHOC4OmMJC_AodUNkfKY7qE8LYMJOTweK4e6DvEH5SJ0Zg16u33q5g1pvpuW6l8Fku9vEY4TQwD4vdezITmssQAHPE8VJyUzOB9iRO_y5A6u6RZDiM4_5fAXBeAoiI90X2MNNMqhhoif8j74cpJ9jUdiG-77s4"/>
+</div>
+</td>
+<td class="py-4 px-4 font-headline-md text-body-md font-semibold">Candi Borobudur</td>
+<td class="py-4 px-4 text-on-surface-variant">Magelang, Jawa Tengah</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold tracking-widest uppercase">Published</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">12 Okt 2023</td>
+<td class="py-4 px-4 text-right">
+<div class="flex justify-end gap-3">
+<button class="text-outline hover:text-primary transition-colors" title="Preview"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+<button class="text-outline hover:text-heritage-gold-deep transition-colors" title="Edit"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="text-outline hover:text-error transition-colors" title="Hapus"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<div class="w-20 h-12 bg-surface-dim overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img alt="Prambanan Temple" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A sharp, low-angle professional photograph of the Prambanan temple towers against a clear, deep blue dusk sky. The sharp-edged stone spires are illuminated by subtle ground-level spotlights that bring out the textures of the relief carvings. The aesthetic is clean and institutional, using a minimalist composition to highlight the heritage site's monumental scale and historical significance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASLJhJG22aHCdqv-Zgatw9dLZqaze9yVgeNlZdnsYDau2ljrkn2yQHaoQpubT8wzcKwvQReKywwI_f3TcZegDPOFCLhaCOmhkI4Kn-boAh8APkG-3fxORlVizgQ6VnmRsXZ3EesTZUTnrWVvBDv6nHoeBlsOppNEr5ZB4Zd_RKeMLdV9594v3Ihg1s_cvZAp8p2HLVRxSrEIVapWpETRDNpERVp41tgnW25eSAcihYPzbjKOXeJQN-ooie4GDf3lXeZXuZzEAl48Qo"/>
+</div>
+</td>
+<td class="py-4 px-4 font-headline-md text-body-md font-semibold">Candi Prambanan</td>
+<td class="py-4 px-4 text-on-surface-variant">Sleman, Yogyakarta</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 bg-surface-container-highest text-outline text-[10px] font-bold tracking-widest uppercase">Draft</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">28 Nov 2023</td>
+<td class="py-4 px-4 text-right">
+<div class="flex justify-end gap-3">
+<button class="text-outline hover:text-primary transition-colors" title="Preview"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+<button class="text-outline hover:text-heritage-gold-deep transition-colors" title="Edit"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="text-outline hover:text-error transition-colors" title="Hapus"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<div class="w-20 h-12 bg-surface-dim overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img alt="Heritage Site" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A cinematic, detailed close-up shot of a traditional Indonesian wooden palace facade, showcasing the vibrant and intricate hand-carved patterns. The lighting is soft and diffused, highlighting the deep rich tones of the wood and the subtle gold leaf accents. The image follows a museum-grade editorial style, focusing on the preservation of craftsmanship and cultural identity through high-end photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdET7C_ityGkWaxNPSZh5JUvlzcc6Gm9KQ8VG4zRNX6yClNiRzwSVND08vd0yCsGjRQnwcBlLHhC0xaRl4Xbq_k4U-OHpqlLtz-l0QlxMz-jj-FdOw4i_mGqWyvUyRfyCdlNUvvDlQu_K6j74h3babkM4REDLrIo4k7SORbmBOiS9OJE6Yhm97ofGPPI26ZyVBpXVcinXjJnvX39RnvtC9p-xspreAE7Uok_3l-gYDyFJmNeMHASJT6vIx4J8Rb55Twm2X8A3ySOHn"/>
+</div>
+</td>
+<td class="py-4 px-4 font-headline-md text-body-md font-semibold">Istana Maimun</td>
+<td class="py-4 px-4 text-on-surface-variant">Medan, Sumatera Utara</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold tracking-widest uppercase">Published</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">05 Jan 2024</td>
+<td class="py-4 px-4 text-right">
+<div class="flex justify-end gap-3">
+<button class="text-outline hover:text-primary transition-colors" title="Preview"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+<button class="text-outline hover:text-heritage-gold-deep transition-colors" title="Edit"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="text-outline hover:text-error transition-colors" title="Hapus"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="py-4 px-4">
+<div class="w-20 h-12 bg-surface-dim overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img alt="Museum" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="An interior shot of a modern, minimalist museum wing with large floor-to-ceiling windows that fill the space with bright, natural light. The white walls and polished concrete floors create a high-key environment for displaying ancient artifacts on simple black plinths. The visual style is sophisticated and quiet, embodying a premium heritage preservation center that values clarity, light, and architectural purity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqi1Mv-DhmUV4kXrCY-7tMHmGA4EUapzcxB27VTrwh0MIZNtQ3xmE8OEsvCaCrnBZGgyxofxMr5wnoKE37ycRlNWPQEGjZ388hlpqUYrGklY_7QmaCBZxnFIjxfZDbQL-Oqd5nLK8YGPTmepcOK_PPt514WfDyDQtgDo41xglIztWaVncMxQ2AMJee7vgHSO34OI45lSeBM_7X_-T9r6tmGWmrDKGe8OpQ9myF11f4CF2flsXm1Oo4wen4znPvSC9kegFgsgKZwevG"/>
+</div>
+</td>
+<td class="py-4 px-4 font-headline-md text-body-md font-semibold">Museum Nasional</td>
+<td class="py-4 px-4 text-on-surface-variant">Jakarta Pusat, DKI Jakarta</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2 py-1 bg-secondary-container text-on-secondary-fixed-variant text-[10px] font-bold tracking-widest uppercase">Published</span>
+</td>
+<td class="py-4 px-4 text-on-surface-variant">15 Feb 2024</td>
+<td class="py-4 px-4 text-right">
+<div class="flex justify-end gap-3">
+<button class="text-outline hover:text-primary transition-colors" title="Preview"><span class="material-symbols-outlined" data-icon="visibility">visibility</span></button>
+<button class="text-outline hover:text-heritage-gold-deep transition-colors" title="Edit"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="text-outline hover:text-error transition-colors" title="Hapus"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="mt-stack-md flex flex-col md:flex-row justify-between items-center gap-4">
+<span class="text-body-md text-on-surface-variant">Menampilkan 1-4 dari 128 situs</span>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center border border-outline text-outline hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline text-on-surface hover:bg-surface-variant transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline text-on-surface hover:bg-surface-variant transition-all">3</button>
+<span class="px-2">...</span>
+<button class="w-10 h-10 flex items-center justify-center border border-outline text-on-surface hover:bg-surface-variant transition-all">32</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline text-outline hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-stack-lg px-margin-desktop bg-tertiary dark:bg-primary-container border-t-2 border-heritage-gold-deep grid grid-cols-12 gap-gutter text-on-tertiary">
+<div class="col-span-12 md:col-span-4 flex flex-col gap-4">
+<span class="font-headline-md text-headline-md text-heritage-gold-deep">BPK XVII</span>
+<p class="font-body-md text-body-md text-on-tertiary/60 max-w-xs">Menjaga marwah budaya bangsa melalui digitalisasi dan pelestarian arsip cagar budaya wilayah XVII.</p>
+</div>
+<div class="col-span-6 md:col-span-4 flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-heritage-gold-deep mb-2">Tautan Cepat</h4>
+<div class="flex flex-col gap-2">
+<a class="font-body-md text-body-md text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Kebijakan Privasi</a>
+<a class="font-body-md text-body-md text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-body-md text-body-md text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Peta Situs</a>
+<a class="font-body-md text-body-md text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Arsip Digital</a>
+</div>
+</div>
+<div class="col-span-6 md:col-span-4 flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-heritage-gold-deep mb-2">Kontak Kami</h4>
+<p class="font-body-md text-body-md text-on-tertiary/60">Jl. Pelestarian Budaya No. 17<br/>Yogyakarta, Indonesia</p>
+<p class="font-body-md text-body-md text-on-tertiary/60">hubungi@bpk17.go.id</p>
+</div>
+<div class="col-span-12 mt-12 pt-8 border-t border-on-tertiary/10">
+<p class="font-body-md text-body-md text-on-tertiary/40 text-center">© 2024 Balai Pelestarian Kebudayaan Wilayah XVII. Kementerian Kebudayaan Republik Indonesia.</p>
+</div>
+</footer>
+<script>
+        // Simple Micro-interactions
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+            button.addEventListener('mouseleave', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Hover effect for table rows
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.querySelector('img').style.transform = 'scale(1.1)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.querySelector('img').style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

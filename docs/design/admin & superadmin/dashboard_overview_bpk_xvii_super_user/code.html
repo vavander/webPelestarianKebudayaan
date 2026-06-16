@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Super User | BPK XVII</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "surface-container-highest": "#e2e2e2",
+                      "surface-variant": "#e2e2e2",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-secondary-fixed": "#261a00",
+                      "inverse-on-surface": "#f0f1f1",
+                      "heritage-gold-deep": "#A3823E",
+                      "tertiary": "#000000",
+                      "surface-bright": "#f9f9f9",
+                      "on-secondary": "#ffffff",
+                      "background": "#f9f9f9",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#c7c6c6",
+                      "primary-fixed": "#e5e2e1",
+                      "on-secondary-fixed-variant": "#5c4300",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#5f5e5e",
+                      "tertiary-container": "#1b1c1c",
+                      "border-subtle": "#E6E6E6",
+                      "secondary-fixed-dim": "#e9c16e",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#858383",
+                      "surface-dim": "#dadada",
+                      "tertiary-fixed": "#e4e2e2",
+                      "inverse-surface": "#2f3131",
+                      "error-accent": "#E21D41",
+                      "primary": "#000000",
+                      "secondary": "#775a0e",
+                      "on-background": "#1a1c1c",
+                      "on-surface": "#1a1c1c",
+                      "on-tertiary-container": "#848483",
+                      "primary-container": "#1c1b1b",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-high": "#e8e8e8",
+                      "surface-container": "#eeeeee",
+                      "section-alt": "#F7F7F7",
+                      "on-tertiary-fixed": "#1b1c1c",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "on-surface-variant": "#444748",
+                      "on-tertiary-fixed-variant": "#464747",
+                      "on-primary-fixed-variant": "#474646",
+                      "error": "#ba1a1a",
+                      "surface": "#f9f9f9",
+                      "inverse-primary": "#c8c6c5",
+                      "secondary-container": "#fed57f",
+                      "secondary-fixed": "#ffdf9f",
+                      "surface-container-low": "#f3f3f4",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#c4c7c7",
+                      "on-secondary-container": "#785a0f",
+                      "outline": "#747878"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-xl": "120px",
+                      "margin-desktop": "80px",
+                      "gutter": "24px",
+                      "container-max": "1440px",
+                      "stack-lg": "80px",
+                      "margin-tablet": "40px",
+                      "margin-mobile": "20px",
+                      "stack-md": "40px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Playfair Display"],
+                      "headline-lg": ["Playfair Display"],
+                      "display-lg-mobile": ["Playfair Display"],
+                      "body-lg": ["Inter"],
+                      "headline-xl": ["Playfair Display"],
+                      "display-lg": ["Playfair Display"],
+                      "body-md": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "nav-link": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "nav-link": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sidebar-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        body { background-color: #f9f9f9; color: #1a1c1c; }
+        .glass-panel { backdrop-filter: blur(12px); background: rgba(255, 255, 255, 0.8); }
+        .heritage-border-bottom { border-bottom: 2px solid #C7A252; }
+        .table-row-hover:hover { background-color: #f3f3f4; transition: background 0.2s; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="hidden md:flex flex-col w-64 bg-primary text-on-primary fixed inset-y-0 z-50 border-r border-outline-variant/10">
+<div class="h-20 flex items-center px-6 border-b border-white/10">
+<span class="font-headline-md text-headline-md font-bold tracking-wider uppercase text-on-tertiary">BPK XVII</span>
+</div>
+<nav class="flex-1 px-4 py-6 space-y-2">
+<a class="flex items-center px-4 py-3 bg-tertiary-container text-heritage-gold-deep rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-nav-link text-nav-link">Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-tertiary/70 hover:text-on-tertiary hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3">manage_accounts</span>
+<span class="font-nav-link text-nav-link">Manajemen Akun Admin</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-tertiary/70 hover:text-on-tertiary hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3">history</span>
+<span class="font-nav-link text-nav-link">Aktivitas Log</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-tertiary/70 hover:text-on-tertiary hover:bg-white/5 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-nav-link text-nav-link">Pengaturan</span>
+</a>
+</nav>
+<div class="p-4 border-t border-white/10">
+<a class="flex items-center px-4 py-3 text-error-accent hover:bg-error/10 rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined mr-3">logout</span>
+<span class="font-nav-link text-nav-link">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col">
+<!-- Top App Bar -->
+<header class="h-20 bg-white border-b border-border-subtle sticky top-0 z-40 flex items-center justify-between px-margin-mobile md:px-margin-tablet lg:px-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary hidden md:block">Ringkasan Sistem</h1>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative group hidden sm:block">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error-accent rounded-full border-2 border-white"></span>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-border-subtle">
+<div class="text-right hidden sm:block">
+<p class="font-nav-link text-nav-link font-bold text-primary">Ahmad Kurniawan</p>
+<p class="text-[10px] uppercase tracking-tighter text-outline font-semibold">Super Administrator</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-heritage-gold-deep bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<main class="flex-1 p-margin-mobile md:p-margin-tablet lg:p-10 max-w-7xl">
+<!-- Stats Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-md">
+<!-- Stat Card 1 -->
+<div class="bg-white p-6 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-caps font-label-caps text-outline uppercase">Total Admin</span>
+<span class="material-symbols-outlined text-heritage-gold-deep" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary">42</p>
+<p class="text-[12px] text-secondary mt-2 flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">trending_up</span>
+<span>+3 bulan ini</span>
+</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white p-6 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-caps font-label-caps text-outline uppercase">Akun Baru</span>
+<span class="material-symbols-outlined text-heritage-gold-deep">person_add</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary">12</p>
+<p class="text-[12px] text-outline mt-2 italic">Target: 15 per bulan</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white p-6 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-caps font-label-caps text-outline uppercase">Aktivitas Login</span>
+<span class="material-symbols-outlined text-heritage-gold-deep">login</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary">856</p>
+<p class="text-[12px] text-on-error-container mt-2 flex items-center">
+<span class="material-symbols-outlined text-sm mr-1">warning</span>
+<span>2 gagal (cek log)</span>
+</p>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-white p-6 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300">
+<div class="flex items-center justify-between mb-4">
+<span class="text-label-caps font-label-caps text-outline uppercase">Aktivitas Terkini</span>
+<span class="material-symbols-outlined text-heritage-gold-deep">dynamic_feed</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-primary">1,240</p>
+<p class="text-[12px] text-secondary mt-2">Update terakhir: 2m lalu</p>
+</div>
+</section>
+<!-- Tables Section -->
+<section class="bg-white border border-border-subtle">
+<div class="px-8 py-6 border-b border-border-subtle flex items-center justify-between flex-wrap gap-4">
+<div class="flex items-center space-x-2">
+<div class="w-1 h-6 bg-heritage-gold-deep"></div>
+<h2 class="font-headline-md text-headline-md text-primary">Aktivitas Terkini</h2>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded-none focus:border-heritage-gold-deep focus:ring-0 text-body-md transition-all w-64" placeholder="Cari aktivitas..." type="text"/>
+</div>
+<button class="flex items-center px-4 py-2 border border-primary font-nav-link text-nav-link hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined mr-2 text-sm">filter_list</span>
+                                Filter
+                            </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-section-alt text-outline text-label-caps font-label-caps uppercase">
+<th class="px-8 py-4 font-semibold tracking-wider">Waktu & Tanggal</th>
+<th class="px-8 py-4 font-semibold tracking-wider">Tindakan</th>
+<th class="px-8 py-4 font-semibold tracking-wider">Pelaku</th>
+<th class="px-8 py-4 font-semibold tracking-wider">Target User</th>
+<th class="px-8 py-4 font-semibold tracking-wider text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="table-row-hover group">
+<td class="px-8 py-5">
+<div class="text-primary font-medium">14 Okt 2023</div>
+<div class="text-xs text-outline">14:23:05 WIB</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-surface-container text-on-surface px-2 py-1 rounded text-xs font-semibold">RESET_PASSWORD</span>
+</td>
+<td class="px-8 py-5 flex items-center gap-2">
+<div class="w-7 h-7 bg-primary rounded-full flex items-center justify-center text-[10px] text-white">AK</div>
+<span class="text-primary">Ahmad Kurniawan</span>
+</td>
+<td class="px-8 py-5 text-outline">Budi Santoso</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Berhasil
+                                        </span>
+</td>
+</tr>
+<tr class="table-row-hover group">
+<td class="px-8 py-5">
+<div class="text-primary font-medium">14 Okt 2023</div>
+<div class="text-xs text-outline">13:10:42 WIB</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-surface-container text-on-surface px-2 py-1 rounded text-xs font-semibold">UPDATE_ROLE</span>
+</td>
+<td class="px-8 py-5 flex items-center gap-2">
+<div class="w-7 h-7 bg-secondary rounded-full flex items-center justify-center text-[10px] text-white">SP</div>
+<span class="text-primary">Siti Pertiwi</span>
+</td>
+<td class="px-8 py-5 text-outline">Dian Sastro</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Berhasil
+                                        </span>
+</td>
+</tr>
+<tr class="table-row-hover group">
+<td class="px-8 py-5">
+<div class="text-primary font-medium">14 Okt 2023</div>
+<div class="text-xs text-outline">11:05:15 WIB</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-surface-container text-on-surface px-2 py-1 rounded text-xs font-semibold">FAILED_LOGIN</span>
+</td>
+<td class="px-8 py-5 flex items-center gap-2">
+<span class="text-outline italic">System Security</span>
+</td>
+<td class="px-8 py-5 text-outline">Unknown (IP: 182.x.x.x)</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                            Ditolak
+                                        </span>
+</td>
+</tr>
+<tr class="table-row-hover group">
+<td class="px-8 py-5">
+<div class="text-primary font-medium">14 Okt 2023</div>
+<div class="text-xs text-outline">09:45:00 WIB</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-surface-container text-on-surface px-2 py-1 rounded text-xs font-semibold">CREATE_USER</span>
+</td>
+<td class="px-8 py-5 flex items-center gap-2">
+<div class="w-7 h-7 bg-primary rounded-full flex items-center justify-center text-[10px] text-white">AK</div>
+<span class="text-primary">Ahmad Kurniawan</span>
+</td>
+<td class="px-8 py-5 text-outline">Gilang Ramadhan</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Berhasil
+                                        </span>
+</td>
+</tr>
+<tr class="table-row-hover group">
+<td class="px-8 py-5">
+<div class="text-primary font-medium">13 Okt 2023</div>
+<div class="text-xs text-outline">22:15:33 WIB</div>
+</td>
+<td class="px-8 py-5">
+<span class="bg-surface-container text-on-surface px-2 py-1 rounded text-xs font-semibold">DELETE_LOG</span>
+</td>
+<td class="px-8 py-5 flex items-center gap-2">
+<div class="w-7 h-7 bg-primary rounded-full flex items-center justify-center text-[10px] text-white">AK</div>
+<span class="text-primary">Ahmad Kurniawan</span>
+</td>
+<td class="px-8 py-5 text-outline">Log Archives 2022</td>
+<td class="px-8 py-5 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                                            Pending
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-6 border-t border-border-subtle flex justify-between items-center bg-section-alt/50">
+<span class="text-xs text-outline font-medium uppercase tracking-wider">Menampilkan 5 dari 1,240 aktivitas</span>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant hover:bg-white transition-all disabled:opacity-50">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center border border-primary bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant hover:bg-white transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant hover:bg-white transition-all">3</button>
+<button class="w-10 h-10 flex items-center justify-center border border-outline-variant hover:bg-white transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Immersive Visual Section -->
+<section class="mt-stack-lg relative overflow-hidden h-[300px] border border-border-subtle group">
+<img class="w-full h-full object-cover transition-transform duration-[20s] group-hover:scale-110" data-alt="A cinematic architectural photo of a high-end, minimalist gallery corridor. The space is defined by pristine white walls, charcoal-black stone floors, and rhythmic warm gold accent lighting. The perspective leads the eye towards a distant, softly lit cultural artifact. The mood is silent, institutional, and premium, perfectly matching a digital heritage museum aesthetic with sharp lines and sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRGlLe9cXRzuDDCwm3YkT0lMyVGqixGSutaFciuYeul4N7YpHX3iL57s7dZjwo-TAMN8Ol5rw2N_uyDLObDdAZ3yRhd66KNvrOxYo9nU65DnGSImlyJFCV7bS1jIKEnp0g1AjplkQsFUZf7cvwGqk3xQo7saqJTaTGy9u3vzPFsgWu6we-fpbeJYYR6mOMkdYdi6iFFS5Y8Jy4HB-yukIXgQOtQB1BpdatHGuerrMowx1OqQFtKZJrjHrc9EqL3XTmId3d4xSzbGCF"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-transparent flex items-center px-12">
+<div class="max-w-md">
+<div class="w-12 h-[2px] bg-heritage-gold-deep mb-4"></div>
+<h3 class="font-headline-lg text-headline-lg text-white mb-4">Integritas Data Warisan Budaya</h3>
+<p class="text-on-tertiary/80 text-body-md mb-6 leading-relaxed">Pastikan setiap entri log ditinjau secara berkala untuk menjaga akuntabilitas dalam pengelolaan cagar budaya Wilayah XVII.</p>
+<button class="px-6 py-3 bg-white text-primary font-bold uppercase tracking-wider text-xs hover:bg-heritage-gold-deep hover:text-white transition-all duration-300">Unduh Laporan Tahunan</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-mobile md:px-margin-tablet lg:px-10 grid grid-cols-1 md:grid-cols-12 gap-gutter bg-tertiary text-on-tertiary border-t-2 border-heritage-gold-deep mt-stack-lg">
+<div class="md:col-span-4 mb-8 md:mb-0">
+<h4 class="font-headline-md text-headline-md text-heritage-gold-deep mb-4">BPK XVII</h4>
+<p class="text-on-tertiary/60 font-body-md leading-relaxed">Unit Pelaksana Teknis Kementerian Kebudayaan yang bertugas melaksanakan pelestarian cagar budaya dan objek pemajuan kebudayaan.</p>
+</div>
+<div class="md:col-span-2">
+<h5 class="text-label-caps font-label-caps text-white mb-6 uppercase tracking-widest">Navigasi</h5>
+<ul class="space-y-3">
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Dashboard</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Manajemen Admin</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Aktivitas Log</a></li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h5 class="text-label-caps font-label-caps text-white mb-6 uppercase tracking-widest">Bantuan</h5>
+<ul class="space-y-3">
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Pusat Bantuan</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Dokumentasi API</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Keamanan</a></li>
+</ul>
+</div>
+<div class="md:col-span-4 mt-8 md:mt-0 flex flex-col justify-between">
+<div class="text-right">
+<p class="text-xs text-on-tertiary/40 leading-relaxed uppercase tracking-widest">© 2024 Balai Pelestarian Kebudayaan Wilayah XVII.<br/>Kementerian Kebudayaan Republik Indonesia.</p>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<script>
+        // Micro-interactions and simple dashboard logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // Stats counting animation simulation
+            const stats = document.querySelectorAll('.font-headline-lg');
+            stats.forEach(stat => {
+                const originalValue = stat.innerText;
+                stat.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => {
+                    stat.classList.remove('opacity-0', 'translate-y-4');
+                    stat.classList.add('transition-all', 'duration-700', 'ease-out');
+                }, 200);
+            });
+
+            // Active link handling simulation
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    navLinks.forEach(l => {
+                        l.classList.remove('bg-tertiary-container', 'text-heritage-gold-deep');
+                        l.classList.add('text-on-tertiary/70');
+                    });
+                    link.classList.add('bg-tertiary-container', 'text-heritage-gold-deep');
+                    link.classList.remove('text-on-tertiary/70');
+                });
+            });
+        });
+    </script>
+</body></html>

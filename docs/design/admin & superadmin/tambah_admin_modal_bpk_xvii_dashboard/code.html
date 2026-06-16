@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manage Admins | BPK Wilayah XVII</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-fixed": "#261a00",
+                        "inverse-on-surface": "#f0f1f1",
+                        "heritage-gold-deep": "#A3823E",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#1b1c1c",
+                        "border-subtle": "#E6E6E6",
+                        "secondary-fixed-dim": "#e9c16e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#858383",
+                        "surface-dim": "#dadada",
+                        "tertiary-fixed": "#e4e2e2",
+                        "inverse-surface": "#2f3131",
+                        "error-accent": "#E21D41",
+                        "primary": "#000000",
+                        "secondary": "#775a0e",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-container": "#848483",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container": "#eeeeee",
+                        "section-alt": "#F7F7F7",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-primary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9f9",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary-container": "#fed57f",
+                        "secondary-fixed": "#ffdf9f",
+                        "surface-container-low": "#f3f3f4",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary-container": "#785a0f",
+                        "outline": "#747878"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "120px",
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "stack-lg": "80px",
+                        "margin-tablet": "40px",
+                        "margin-mobile": "20px",
+                        "stack-md": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "nav-link": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "nav-link": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .active-gold-underline { position: relative; }
+        .active-gold-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #A3823E;
+        }
+        .modal-overlay {
+            backdrop-filter: blur(4px) grayscale(20%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-hidden">
+<!-- Sidebar Component (Mapped from JSON) -->
+<aside class="bg-primary h-screen w-64 fixed left-0 top-0 border-r border-border-subtle flex flex-col py-8 px-4 z-50">
+<div class="mb-10 px-2">
+<h1 class="font-headline-md text-headline-md text-on-primary">BPK Wilayah XVII</h1>
+<p class="text-xs text-on-primary-container/70 tracking-widest mt-1">SUPER USER DASHBOARD</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<!-- Accounts (Active) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary text-on-secondary font-bold border-l-4 border-heritage-gold-deep transition-all opacity-90" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-body-md text-body-md">Accounts</span>
+</a>
+<!-- Activity Logs -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">Activity Logs</span>
+</a>
+<!-- System Settings -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">System Settings</span>
+</a>
+<!-- Audit Trails -->
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body-md text-body-md">Audit Trails</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-on-primary-container/20">
+<button class="w-full bg-secondary-container text-on-secondary-container py-3 font-semibold text-sm hover:opacity-90 transition-opacity">
+                Export Report
+            </button>
+</div>
+</aside>
+<!-- Top AppBar Component (Mapped from JSON) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 backdrop-blur-md border-b border-border-subtle flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm text-primary">Admin Console</span>
+<div class="ml-8 relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-lg">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none focus:ring-1 focus:ring-secondary text-sm w-64 transition-all" placeholder="Cari admin..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary transition-colors scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors scale-95 duration-150">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="flex items-center gap-3 border-l border-border-subtle pl-6">
+<div class="text-right">
+<p class="text-sm font-bold leading-none">Super User</p>
+<p class="text-xs text-outline leading-none mt-1">Admin Wilayah XVII</p>
+</div>
+<img alt="Super User Avatar" class="w-10 h-10 rounded-full bg-surface-container-highest object-cover border border-outline-variant" data-alt="A close-up professional headshot of a mature government official with a kind expression. He is wearing a sharp charcoal suit and white shirt, set against a minimalist architectural background of a modern digital museum. The lighting is soft and directional, highlighting textures and creating a premium, institutional feeling. The image is clean and follows a high-end corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCo415uCifzu7lX1zYP-4AtFN5cNigqeiOJojH8beWHWygDZhJYBiIftZdYqIHmRWtVl0IM6tj1yKW0CtKqk_mCbxQiJPjukXK45LtuM9BUWADsALzHIdFL6Fu0XD7Ttu4ZkU7DyMR2b1KYxNmg1h58tX05tueEnGumjjF0kcfUr3tVK-vgAtw_bkfTlaJOmTC9ErbTV4PmfBr0z56phJ752GUqnItxVsBgzBJQdDr4dzwLFT9pHsU2fpIJIE9xNpU1VrzsurVbzT_"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-margin-desktop min-h-[calc(100vh-4rem)]">
+<div class="max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<div class="w-12 h-0.5 bg-heritage-gold-deep mb-4"></div>
+<h2 class="font-headline-xl text-headline-xl">Daftar Administrator</h2>
+<p class="text-on-surface-variant font-body-md mt-2">Kelola akses dan otoritas personel Balai Pelestarian Kebudayaan.</p>
+</div>
+<button class="px-8 py-3 bg-primary text-on-primary font-semibold text-sm hover:bg-heritage-gold-deep transition-all duration-300" id="openModal">
+                    + TAMBAH ADMIN BARU
+                </button>
+</div>
+<!-- Bento-style Grid for Management Table -->
+<div class="bg-white border border-border-subtle">
+<div class="grid grid-cols-12 gap-0 border-b border-border-subtle bg-section-alt px-6 py-4">
+<div class="col-span-4 font-label-caps text-label-caps text-outline">NAMA &amp; USERNAME</div>
+<div class="col-span-3 font-label-caps text-label-caps text-outline">EMAIL &amp; TELEPON</div>
+<div class="col-span-3 font-label-caps text-label-caps text-outline">KANTOR/WILAYAH</div>
+<div class="col-span-1 font-label-caps text-label-caps text-outline">STATUS</div>
+<div class="col-span-1 font-label-caps text-label-caps text-outline text-right">AKSI</div>
+</div>
+<!-- Row Item 1 -->
+<div class="grid grid-cols-12 gap-0 px-6 py-5 border-b border-border-subtle hover:bg-surface-bright transition-colors">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center text-primary font-bold">AN</div>
+<div>
+<p class="font-semibold text-sm">Ahmad Nurhasyim</p>
+<p class="text-xs text-outline">@an_hasyim</p>
+</div>
+</div>
+<div class="col-span-3 flex flex-col justify-center">
+<p class="text-sm">ahmad.nur@kemdikbud.go.id</p>
+<p class="text-xs text-outline">0812-3344-5566</p>
+</div>
+<div class="col-span-3 flex items-center">
+<p class="text-sm">Sekretariat Utama - Pusat</p>
+</div>
+<div class="col-span-1 flex items-center">
+<span class="px-2 py-0.5 bg-green-50 text-green-700 text-[10px] font-bold tracking-wider uppercase border border-green-200">AKTIF</span>
+</div>
+<div class="col-span-1 flex items-center justify-end gap-2">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-xl">edit</button>
+<button class="material-symbols-outlined text-outline hover:text-error-accent transition-colors text-xl">delete</button>
+</div>
+</div>
+<!-- Row Item 2 -->
+<div class="grid grid-cols-12 gap-0 px-6 py-5 border-b border-border-subtle hover:bg-surface-bright transition-colors">
+<div class="col-span-4 flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-container-highest flex items-center justify-center text-primary font-bold">SR</div>
+<div>
+<p class="font-semibold text-sm">Siti Rahayu</p>
+<p class="text-xs text-outline">@siti_rahayu</p>
+</div>
+</div>
+<div class="col-span-3 flex flex-col justify-center">
+<p class="text-sm">siti.rahayu@kemdikbud.go.id</p>
+<p class="text-xs text-outline">0877-1122-3344</p>
+</div>
+<div class="col-span-3 flex items-center">
+<p class="text-sm">Wilayah XVII - Makassar</p>
+</div>
+<div class="col-span-1 flex items-center">
+<span class="px-2 py-0.5 bg-surface-container text-outline text-[10px] font-bold tracking-wider uppercase border border-border-subtle">INAKTIF</span>
+</div>
+<div class="col-span-1 flex items-center justify-end gap-2">
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors text-xl">edit</button>
+<button class="material-symbols-outlined text-outline hover:text-error-accent transition-colors text-xl">delete</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Create Admin Modal (State: Open) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4" id="modal">
+<!-- Background Overlay -->
+<div class="absolute inset-0 bg-primary/40 modal-overlay transition-opacity duration-300"></div>
+<!-- Modal Content -->
+<div class="relative bg-white w-full max-w-2xl shadow-2xl overflow-hidden border-t-4 border-heritage-gold-deep transform transition-all duration-300 scale-100">
+<div class="px-10 py-10">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="font-headline-lg text-headline-lg">Create Admin Account</h3>
+<p class="text-outline text-sm mt-1">Daftarkan personel baru ke dalam sistem manajemen wilayah.</p>
+</div>
+<button class="material-symbols-outlined text-outline hover:text-primary transition-colors" id="closeModal">close</button>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-2 gap-x-8 gap-y-6">
+<!-- Nama Lengkap -->
+<div class="col-span-2">
+<label class="font-label-caps text-label-caps text-primary block mb-2">NAMA LENGKAP</label>
+<input class="w-full border-b border-outline-variant focus:border-heritage-gold-deep border-x-0 border-t-0 px-0 py-2 focus:ring-0 transition-colors bg-transparent placeholder:text-surface-container-highest" placeholder="Contoh: Budi Santoso" type="text"/>
+</div>
+<!-- Email -->
+<div>
+<label class="font-label-caps text-label-caps text-primary block mb-2">EMAIL</label>
+<input class="w-full border-b border-outline-variant focus:border-heritage-gold-deep border-x-0 border-t-0 px-0 py-2 focus:ring-0 transition-colors bg-transparent" placeholder="email@kemdikbud.go.id" type="email"/>
+</div>
+<!-- Nomor Telepon -->
+<div>
+<label class="font-label-caps text-label-caps text-primary block mb-2">NOMOR TELEPON</label>
+<input class="w-full border-b border-outline-variant focus:border-heritage-gold-deep border-x-0 border-t-0 px-0 py-2 focus:ring-0 transition-colors bg-transparent" placeholder="08..." type="tel"/>
+</div>
+<!-- Kantor/Wilayah -->
+<div class="col-span-2">
+<label class="font-label-caps text-label-caps text-primary block mb-2">KANTOR/WILAYAH</label>
+<select class="w-full border-b border-outline-variant focus:border-heritage-gold-deep border-x-0 border-t-0 px-0 py-2 focus:ring-0 transition-colors bg-transparent appearance-none">
+<option value="">Pilih Kantor Wilayah</option>
+<option value="pusat">Sekretariat Utama - Pusat</option>
+<option value="xvii">BPK Wilayah XVII - Sulawesi Selatan</option>
+<option value="xviii">BPK Wilayah XVIII</option>
+</select>
+</div>
+<!-- Username -->
+<div>
+<label class="font-label-caps text-label-caps text-primary block mb-2">USERNAME</label>
+<input class="w-full border-b border-outline-variant focus:border-heritage-gold-deep border-x-0 border-t-0 px-0 py-2 focus:ring-0 transition-colors bg-transparent" placeholder="username_pegawai" type="text"/>
+</div>
+<!-- Status Toggle -->
+<div class="flex items-center gap-4 pt-4">
+<label class="font-label-caps text-label-caps text-primary">STATUS</label>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-heritage-gold-deep" role="switch" type="button">
+<span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+<span class="text-xs font-bold text-heritage-gold-deep">ACTIVE</span>
+</div>
+<!-- Password -->
+<div>
+<label class="font-label-caps text-label-caps text-primary block mb-2">PASSWORD</label>
+<input class="w-full border-b border-outline-variant focus:border-heritage-gold-deep border-x-0 border-t-0 px-0 py-2 focus:ring-0 transition-colors bg-transparent" type="password"/>
+</div>
+<!-- Konfirmasi Password -->
+<div>
+<label class="font-label-caps text-label-caps text-primary block mb-2">KONFIRMASI PASSWORD</label>
+<input class="w-full border-b border-outline-variant focus:border-heritage-gold-deep border-x-0 border-t-0 px-0 py-2 focus:ring-0 transition-colors bg-transparent" type="password"/>
+</div>
+</div>
+<div class="flex justify-end items-center gap-6 mt-12 pt-8 border-t border-border-subtle">
+<button class="text-sm font-semibold text-outline hover:text-primary transition-colors tracking-widest uppercase" id="cancelBtn" type="button">
+                            Batal
+                        </button>
+<button class="px-12 py-3 bg-heritage-gold-deep text-white font-bold text-sm tracking-widest uppercase hover:bg-primary transition-all duration-300 shadow-lg shadow-heritage-gold-deep/20" type="submit">
+                            Simpan Perubahan
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- Decorative Vertical Line (Editorial Style) -->
+<div class="fixed left-[16.5rem] top-1/2 -translate-y-1/2 w-px h-32 bg-heritage-gold-deep/30 pointer-events-none"></div>
+<script>
+        // Micro-interactions for Modal
+        const modal = document.getElementById('modal');
+        const openBtn = document.getElementById('openModal');
+        const closeBtn = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+
+        const toggleModal = (show) => {
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.classList.add('overflow-hidden');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
+            }
+        };
+
+        openBtn.addEventListener('click', () => toggleModal(true));
+        closeBtn.addEventListener('click', () => toggleModal(false));
+        cancelBtn.addEventListener('click', () => toggleModal(false));
+
+        // Click outside to close
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal.firstElementChild) toggleModal(false);
+        });
+
+        // Initialize with modal open for user requirement
+        toggleModal(true);
+    </script>
+</body></html>

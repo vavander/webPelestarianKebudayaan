@@ -1,0 +1,210 @@
+// Prisma schema — Pelestarian Kebudayaan Gorontalo
+// Cultural Heritage Management Platform
+//
+// Provider: PostgreSQL · Primary keys: UUID · Table names mapped via @@map.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Role {
+  SUPER_USER
+  ADMIN
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum ActionType {
+  CREATE_CAGAR_BUDAYA
+  UPDATE_CAGAR_BUDAYA
+  DELETE_CAGAR_BUDAYA
+  CREATE_OPK
+  UPDATE_OPK
+  DELETE_OPK
+  CREATE_ADMIN
+  UPDATE_ADMIN
+  DELETE_ADMIN
+  CREATE_NEWS
+  UPDATE_NEWS
+  DELETE_NEWS
+  LOGIN
+  LOGOUT
+}
+
+// ---------------------------------------------------------------------------
+// Models
+// ---------------------------------------------------------------------------
+
+// Account for authenticated staff. Only SUPER_USER and ADMIN ever have rows
+// here — public visitors are anonymous. SUPER_USER manages admins and reads
+// the audit trail; ADMIN manages content.
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  fullName     String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  phoneNumber  String?
+  officeName   String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Content authored by this user.
+  createdHeritages CagarBudaya[] @relation("HeritageCreator")
+  createdOPKs      OPK[]         @relation("OpkCreator")
+  news             News[]        @relation("NewsCreator")
+  // Audit entries performed by this user.
+  activityLogs     ActivityLog[]
+
+  @@index([role])
+  @@index([isActive])
+  @@map("users")
+}
+
+// A registered Cultural Heritage site (Cagar Budaya). Editorial content with a
+// publish workflow (DRAFT/PUBLISHED), optional 3D/video embeds, and a gallery.
+model CagarBudaya {
+  id               String        @id @default(uuid()) @db.Uuid
+  title            String
+  slug             String        @unique
+  province         String
+  city             String
+  heroImage        String?
+  latitude         Float?
+  longitude        Float?
+  shortDescription String?
+  fullDescription  String        @db.Text
+  youtubeUrl       String?
+  sketchfabUrl     String?
+  status           ContentStatus @default(DRAFT)
+  featured         Boolean       @default(false)
+  views            Int           @default(0)
+
+  createdById String @db.Uuid
+  creator     User   @relation("HeritageCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  galleries GalleryImage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([featured])
+  @@index([province, city])
+  @@index([createdById])
+  @@map("cagar_budaya")
+}
+
+// An Object of Cultural Advancement (Objek Pemajuan Kebudayaan). Same editorial
+// shape as CagarBudaya plus a `category` (the OPK domain).
+model OPK {
+  id               String        @id @default(uuid()) @db.Uuid
+  title            String
+  slug             String        @unique
+  category         String
+  province         String
+  city             String
+  heroImage        String?
+  latitude         Float?
+  longitude        Float?
+  shortDescription String?
+  fullDescription  String        @db.Text
+  youtubeUrl       String?
+  sketchfabUrl     String?
+  status           ContentStatus @default(DRAFT)
+  featured         Boolean       @default(false)
+  views            Int           @default(0)
+
+  createdById String @db.Uuid
+  creator     User   @relation("OpkCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  galleries GalleryImage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([featured])
+  @@index([category])
+  @@index([province, city])
+  @@index([createdById])
+  @@map("opk")
+}
+
+// News / "Berita" — image + description, shown in the homepage carousel.
+model News {
+  id          String        @id @default(uuid()) @db.Uuid
+  title       String
+  slug        String        @unique
+  description String        @db.Text
+  image       String?
+  date        DateTime      @default(now())
+  status      ContentStatus @default(DRAFT)
+  views       Int           @default(0)
+
+  createdById String @db.Uuid
+  creator     User   @relation("NewsCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([date])
+  @@map("news")
+}
+
+// A gallery image belonging to exactly one CagarBudaya OR one OPK. `order`
+// controls display sequence. Rows cascade-delete with their parent content.
+model GalleryImage {
+  id       String @id @default(uuid()) @db.Uuid
+  imageUrl String
+  order    Int    @default(0)
+
+  cagarBudayaId String?      @db.Uuid
+  cagarBudaya   CagarBudaya? @relation(fields: [cagarBudayaId], references: [id], onDelete: Cascade)
+
+  opkId String? @db.Uuid
+  opk   OPK?    @relation(fields: [opkId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([cagarBudayaId])
+  @@index([opkId])
+  @@map("gallery_images")
+}
+
+// Immutable audit trail. Every meaningful action (content CRUD, admin CRUD,
+// auth events) writes one row. `onDelete: Restrict` protects the trail — admins
+// are deactivated (isActive=false), not hard-deleted, so history is preserved.
+model ActivityLog {
+  id          String     @id @default(uuid()) @db.Uuid
+  userId      String     @db.Uuid
+  actionType  ActionType
+  entityType  String? // "CagarBudaya" | "OPK" | "User" | null (auth events)
+  entityId    String?    @db.Uuid
+  description String?
+  ipAddress   String?
+  createdAt   DateTime   @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId])
+  @@index([actionType])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("activity_logs")
+}

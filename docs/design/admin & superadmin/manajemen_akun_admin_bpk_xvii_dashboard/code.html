@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Akun Admin - BPK XVII</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-fixed": "#261a00",
+                        "inverse-on-surface": "#f0f1f1",
+                        "heritage-gold-deep": "#A3823E",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#1b1c1c",
+                        "border-subtle": "#E6E6E6",
+                        "secondary-fixed-dim": "#e9c16e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#858383",
+                        "surface-dim": "#dadada",
+                        "tertiary-fixed": "#e4e2e2",
+                        "inverse-surface": "#2f3131",
+                        "error-accent": "#E21D41",
+                        "primary": "#000000",
+                        "secondary": "#775a0e",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-container": "#848483",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container": "#eeeeee",
+                        "section-alt": "#F7F7F7",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-primary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9f9",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary-container": "#fed57f",
+                        "secondary-fixed": "#ffdf9f",
+                        "surface-container-low": "#f3f3f4",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary-container": "#785a0f",
+                        "outline": "#747878"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "120px",
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "stack-lg": "80px",
+                        "margin-tablet": "40px",
+                        "margin-mobile": "20px",
+                        "stack-md": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "nav-link": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "nav-link": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-gold-underline {
+            position: relative;
+        }
+        .active-gold-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #A3823E;
+        }
+        .success-toast {
+            animation: slideIn 0.5s ease-out forwards, fadeOut 0.5s ease-in 3.5s forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-tertiary/80 backdrop-blur-md dark:bg-tertiary/90 border-b border-outline-variant/10">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-tertiary uppercase tracking-wider">BPK XVII</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Beranda</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Jelajahi Warisan</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Cagar Budaya</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">OPK</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Tentang Kami</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Kontak</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-tertiary hover:text-secondary transition-all">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-heritage-gold-deep flex items-center justify-center text-on-tertiary font-bold text-xs">AD</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-32 pb-stack-xl px-margin-desktop container-max mx-auto">
+<!-- Header Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter mb-12">
+<div>
+<div class="w-20 h-[2px] bg-heritage-gold-deep mb-4"></div>
+<h1 class="font-headline-xl text-headline-xl text-primary">Manajemen Akun Admin</h1>
+<p class="text-on-surface-variant mt-2 max-w-2xl">Kelola hak akses dan profil administrator sistem untuk pelestarian cagar budaya di Wilayah XVII.</p>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 font-label-caps text-label-caps flex items-center gap-2 hover:bg-heritage-gold-deep transition-all duration-300 active:opacity-80">
+<span class="material-symbols-outlined !text-[18px]">add</span>
+                + TAMBAH ADMIN
+            </button>
+</div>
+<!-- Filters & Search -->
+<div class="bg-white p-6 mb-8 border border-border-subtle flex flex-col md:flex-row gap-gutter items-center justify-between">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-transparent border-b border-outline focus:border-heritage-gold-deep focus:ring-0 transition-colors font-body-md text-on-surface outline-none" placeholder="Cari nama atau email..." type="text"/>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<span class="font-label-caps text-label-caps text-on-surface-variant">FILTER STATUS:</span>
+<div class="flex bg-surface-container rounded-sm p-1">
+<button class="px-4 py-1.5 font-label-caps text-label-caps bg-white text-primary shadow-sm">SEMUA</button>
+<button class="px-4 py-1.5 font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">AKTIF</button>
+<button class="px-4 py-1.5 font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors">NONAKTIF</button>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto bg-white border border-border-subtle">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-section-alt border-b border-border-subtle">
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">NAMA LENGKAP</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">EMAIL</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">KANTOR/WILAYAH</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">ROLE</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">STATUS</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant">TANGGAL DIBUAT</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-on-surface-variant text-right">AKSI</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-heritage-gold-deep overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a senior Indonesian cultural administrator, dark neutral background, high-key lighting, focused gaze, minimalist editorial style using tones of deep blacks and soft grays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ_Uu_jw_Fhv-T4AXBbqmHmbhZnbkrtVWsLFSQMeZzIKjz5XdsQAooESRYmoqexdoOenXXevFNNSd0ctih9y_8ry1IPw6I0rHHCO9c2nCtmIerQijFW1JR39Y_sz_KBdHtsQ_Gf7iTSUjU_lioOFWC7RUJ4BexxIKTlFgd5ifN73zuTvaJe-meD4f9lajDGsYzhyS9HrtdARNtAtYV3U89N4ORwipwOc8oInp2r8j9PgXVBQbYE5YyI2oAVHwxjHVkDWzsG7Bp8Gb_"/>
+</div>
+<span class="font-medium text-on-surface">Ahmad Subardjo</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">a.subardjo@kemdikbud.go.id</td>
+<td class="px-6 py-5 text-on-surface-variant">Pusat Balai XVII</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-[11px] font-bold uppercase tracking-tighter">Super Admin</span>
+</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold uppercase tracking-widest">Aktif</span>
+</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">12 Okt 2023</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:text-heritage-gold-deep transition-colors"><span class="material-symbols-outlined !text-[20px]">visibility</span></button>
+<button class="p-2 hover:text-heritage-gold-deep transition-colors"><span class="material-symbols-outlined !text-[20px]">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined !text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-heritage-gold-deep">SR</div>
+<span class="font-medium text-on-surface">Siti Rahayu</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">siti.rahayu@kemdikbud.go.id</td>
+<td class="px-6 py-5 text-on-surface-variant">Seksi Pelestarian</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[11px] font-bold uppercase tracking-tighter">Editor</span>
+</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-xs font-bold uppercase tracking-widest">Aktif</span>
+</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">15 Des 2023</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:text-heritage-gold-deep transition-colors"><span class="material-symbols-outlined !text-[20px]">visibility</span></button>
+<button class="p-2 hover:text-heritage-gold-deep transition-colors"><span class="material-symbols-outlined !text-[20px]">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined !text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-heritage-gold-deep">BS</div>
+<span class="font-medium text-on-surface">Bambang Susanto</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">b.susanto@kemdikbud.go.id</td>
+<td class="px-6 py-5 text-on-surface-variant">Unit Arkeologi</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant text-[11px] font-bold uppercase tracking-tighter">Arsiparis</span>
+</td>
+<td class="px-6 py-5">
+<span class="flex items-center gap-1.5 text-outline">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-xs font-bold uppercase tracking-widest">Nonaktif</span>
+</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant">05 Jan 2024</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:text-heritage-gold-deep transition-colors"><span class="material-symbols-outlined !text-[20px]">visibility</span></button>
+<button class="p-2 hover:text-heritage-gold-deep transition-colors"><span class="material-symbols-outlined !text-[20px]">edit</span></button>
+<button class="p-2 hover:text-error transition-colors"><span class="material-symbols-outlined !text-[20px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-border-subtle bg-section-alt">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Menampilkan 1-10 dari 42 Admin</span>
+<div class="flex gap-2">
+<button class="p-2 border border-outline/30 hover:border-heritage-gold-deep transition-colors"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="px-4 py-1.5 bg-primary text-on-primary font-label-caps text-label-caps">1</button>
+<button class="px-4 py-1.5 hover:bg-surface-container-high transition-colors font-label-caps text-label-caps">2</button>
+<button class="px-4 py-1.5 hover:bg-surface-container-high transition-colors font-label-caps text-label-caps">3</button>
+<button class="p-2 border border-outline/30 hover:border-heritage-gold-deep transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-desktop grid grid-cols-12 gap-gutter bg-tertiary text-on-tertiary border-t-2 border-heritage-gold-deep">
+<div class="col-span-12 md:col-span-4 mb-8 md:mb-0">
+<span class="font-headline-md text-headline-md text-heritage-gold-deep block mb-6 uppercase tracking-wider">BPK XVII</span>
+<p class="font-body-md text-body-md text-on-tertiary/60 max-w-xs">
+                Lembaga resmi di bawah Kementerian Kebudayaan yang berfokus pada pelestarian, perlindungan, dan pengembangan cagar budaya di Wilayah XVII.
+            </p>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-label-caps text-label-caps text-heritage-gold-deep mb-6 uppercase">Navigasi</h4>
+<ul class="space-y-4">
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Peta Situs</a></li>
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Arsip Digital</a></li>
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Layanan Publik</a></li>
+</ul>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-label-caps text-label-caps text-heritage-gold-deep mb-6 uppercase">Legalitas</h4>
+<ul class="space-y-4">
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Kebijakan Privasi</a></li>
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Syarat &amp; Ketentuan</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-4 mt-8 md:mt-0 flex flex-col items-start md:items-end">
+<div class="flex gap-4 mb-6">
+<a class="w-10 h-10 border border-on-tertiary/20 flex items-center justify-center hover:border-heritage-gold-deep transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="w-10 h-10 border border-on-tertiary/20 flex items-center justify-center hover:border-heritage-gold-deep transition-colors" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+<p class="text-xs text-on-tertiary/40 md:text-right">
+                © 2024 Balai Pelestarian Kebudayaan Wilayah XVII.<br/>Kementerian Kebudayaan Republik Indonesia.
+            </p>
+</div>
+</footer>
+<!-- Toast Notification -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] success-toast" id="successToast">
+<div class="bg-primary text-on-primary px-8 py-4 shadow-2xl flex items-center gap-4 border-l-4 border-heritage-gold-deep">
+<span class="material-symbols-outlined text-heritage-gold-deep">check_circle</span>
+<span class="font-label-caps text-label-caps tracking-wider">AKUN ADMIN BERHASIL DIBUAT.</span>
+<button class="ml-4 opacity-50 hover:opacity-100 transition-opacity" onclick="this.parentElement.parentElement.remove()">
+<span class="material-symbols-outlined !text-[18px]">close</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // In a real app, this would navigate to details
+                console.log('Row clicked');
+            });
+        });
+
+        // Hide toast after animation
+        setTimeout(() => {
+            const toast = document.getElementById('successToast');
+            if(toast) toast.style.display = 'none';
+        }, 4500);
+    </script>
+</body></html>

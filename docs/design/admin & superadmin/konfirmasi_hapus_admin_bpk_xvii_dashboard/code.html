@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Akun Admin - BPK Wilayah XVII</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-fixed": "#261a00",
+                        "inverse-on-surface": "#f0f1f1",
+                        "heritage-gold-deep": "#A3823E",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "background": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#1b1c1c",
+                        "border-subtle": "#E6E6E6",
+                        "secondary-fixed-dim": "#e9c16e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#858383",
+                        "surface-dim": "#dadada",
+                        "tertiary-fixed": "#e4e2e2",
+                        "inverse-surface": "#2f3131",
+                        "error-accent": "#E21D41",
+                        "primary": "#000000",
+                        "secondary": "#775a0e",
+                        "on-background": "#1a1c1c",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-container": "#848483",
+                        "primary-container": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container": "#eeeeee",
+                        "section-alt": "#F7F7F7",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#444748",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-primary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "surface": "#f9f9f9",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary-container": "#fed57f",
+                        "secondary-fixed": "#ffdf9f",
+                        "surface-container-low": "#f3f3f4",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary-container": "#785a0f",
+                        "outline": "#747878"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "120px",
+                        "margin-desktop": "80px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "stack-lg": "80px",
+                        "margin-tablet": "40px",
+                        "margin-mobile": "20px",
+                        "stack-md": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "nav-link": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "nav-link": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .modal-open {
+            overflow: hidden;
+        }
+        .dimmed-overlay {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .active-tab {
+            border-left: 4px solid #A3823E;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-primary flex flex-col py-8 px-4 border-r border-border-subtle z-50">
+<div class="mb-10 px-2">
+<h1 class="font-headline-md text-headline-md text-on-primary">BPK Wilayah XVII</h1>
+<p class="font-body-md text-sm text-on-primary-container">Super User Dashboard</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary text-on-secondary font-bold active-tab transition-all" href="#">
+<span class="material-symbols-outlined">manage_accounts</span>
+<span class="font-body-md">Accounts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md">Activity Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">System Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-primary-container/70 hover:bg-surface-variant/10 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body-md">Audit Trails</span>
+</a>
+</nav>
+<button class="mt-auto mx-2 bg-secondary text-on-secondary py-3 px-4 font-bold transition-all hover:bg-heritage-gold-deep flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">download</span>
+<span>Export Report</span>
+</button>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-surface/80 backdrop-blur-md flex justify-between items-center px-8 z-40 border-b border-border-subtle">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-sm text-headline-sm text-primary">Admin Console</h2>
+<div class="relative ml-8">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container border-none focus:ring-1 focus:ring-heritage-gold-deep w-64 text-sm" placeholder="Search admins..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle">
+<img alt="Super User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI7MfNbT1X7YI8yHYMyAF9HeBDKPq1mp-KDP7XVm0YU51A3Ji0Tr7p13FiB2f4FE_4UGsg2WpR7twnmvp7kyGTDi9W6w33vdE1rLWfS6QxD730i2LpRbvRzvZT0DwEgGP9DkCpTptGchqeXs2Qikl-_6succ-fflGtig3qtIuAnkO2HX-q1UZaJBCQZ-vD2rfLj-6nKHFIZg4eZEckwXM11UibvzdMboGNAjZO5KVRNJ7INu7m5deb12mseySnXj9jDp8YYptOwLdY"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-10 pb-12">
+<div class="max-w-container-max mx-auto">
+<header class="mb-10">
+<div class="w-20 h-0.5 bg-heritage-gold-deep mb-4"></div>
+<h1 class="font-headline-xl text-headline-xl mb-2">Manajemen Akun Admin</h1>
+<p class="text-on-surface-variant max-w-2xl">Kelola hak akses dan profil administrator sistem untuk Balai Pelestarian Kebudayaan Wilayah XVII.</p>
+</header>
+<!-- Admin List Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Admin Card 1 -->
+<div class="bg-surface-container-lowest p-6 border border-border-subtle relative group">
+<div class="flex items-start justify-between mb-6">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center border border-heritage-gold-deep/20 overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA39NV6JdnsqsRenH4w7V6qj5H8Z40Fdc-gPsgud44nnGLYzEnVyriGvArLTgL_eaHZdmZv60GpBuSQxeTAZNR28BDGIbqmYTFXGUnbJaECkTjFuB_OiO6l7LQuRO1w2FicLSnL0tpQY0XfGoVLyREnFQQVaKM3R0xBkKrpyeUH7jkEvvLdd0c9omJPvll0WW5gFangVZaofYEzXQ4X0SZh4xBS8lwcM7AxAgc43pCHoHTxBQmV5XOq_3vmVAZXFkVRuueRf52zHOdE"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Hendra Saputra</h3>
+<p class="text-label-caps font-label-caps text-secondary">ARCHIVIST HEAD</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold tracking-widest uppercase">Active</span>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                            hendra.saputra@kemdikbud.go.id
+                        </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                            Joined Oct 2021
+                        </div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 border border-primary py-2 text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">EDIT</button>
+<button class="flex-1 border border-error text-error py-2 text-xs font-bold hover:bg-error hover:text-on-error transition-all" onclick="toggleModal(true)">DELETE</button>
+</div>
+</div>
+<!-- Admin Card 2 -->
+<div class="bg-surface-container-lowest p-6 border border-border-subtle relative group">
+<div class="flex items-start justify-between mb-6">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center border border-heritage-gold-deep/20 overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4yz1PInLynBjGb5BaJX1oYhfUwRna7ap0o9TVFLgRwyG5UkuBzSMWVksOuNi03aDlnYiXYelXi2A-pnfBobNAZ3KAZ0s7NINHmfO67g8bF7e_lAFZqwTcJhrVp-ezsNW4lva7VQpWrLnBdUfMTeppvi632O0b6Pybh4gJ1xqnfDUFHGX-Dn7ehUkHFUW8sLVDT0sC7_KcrINfmOF3sUMWdiKlj4NrX3jW_AT3Uwsh-YD4Ea3jspnBB_hxc8YhRpciIM3BKs8CdJlw"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Siti Aminah</h3>
+<p class="text-label-caps font-label-caps text-secondary">CONTENT CURATOR</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-secondary/10 text-secondary text-[10px] font-bold tracking-widest uppercase">Active</span>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                            siti.aminah@kemdikbud.go.id
+                        </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                            Joined Jan 2022
+                        </div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 border border-primary py-2 text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">EDIT</button>
+<button class="flex-1 border border-error text-error py-2 text-xs font-bold hover:bg-error hover:text-on-error transition-all" onclick="toggleModal(true)">DELETE</button>
+</div>
+</div>
+<!-- Admin Card 3 (Draft/Inactive State) -->
+<div class="bg-section-alt p-6 border border-border-subtle relative group opacity-80">
+<div class="flex items-start justify-between mb-6">
+<div class="flex gap-4 items-center">
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center border border-outline/30 overflow-hidden">
+<img alt="Admin Avatar" class="w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp2oT6HAFr7QA36uZydJnYH-KXB6kzLAp1AcBZt1AbGC-0Go5H6ihHLyral3XU-A3aEbhN9fvqNmqOg7E-T7OuBB1YxnQw320NM4jTlNJkJtBfqZXlzMoyx9JwDTznIYSbK8-y-wiA7sG6Knc5C3D1YD3pk0WnD9qEyKXFiwFf6C2DNu_JI6O9n4dRMtXEe97GqVTcruWSSTmlqV_QlGK7QqVxm35JwJxDSvy0mrSjvntDaPoP0h-519euCRuG_rmpOvhuDMGcTQWY"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md">Budi Widjaja</h3>
+<p class="text-label-caps font-label-caps text-on-surface-variant">IT SUPPORT</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-outline/10 text-on-surface-variant text-[10px] font-bold tracking-widest uppercase">Suspended</span>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">mail</span>
+                            budi.w@kemdikbud.go.id
+                        </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                            Joined Mar 2023
+                        </div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 border border-primary py-2 text-xs font-bold hover:bg-primary hover:text-on-primary transition-all">EDIT</button>
+<button class="flex-1 border border-error text-error py-2 text-xs font-bold hover:bg-error hover:text-on-error transition-all" onclick="toggleModal(true)">DELETE</button>
+</div>
+</div>
+<!-- Add New Admin Placeholder -->
+<button class="border-2 border-dashed border-border-subtle p-6 flex flex-col items-center justify-center gap-4 hover:border-heritage-gold-deep hover:bg-surface-container-low transition-all duration-300 group min-h-[280px]">
+<div class="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-primary text-3xl">person_add</span>
+</div>
+<div class="text-center">
+<p class="font-headline-md text-primary">Tambah Admin Baru</p>
+<p class="text-sm text-on-surface-variant">Berikan hak akses sistem baru</p>
+</div>
+</button>
+</div>
+</div>
+</main>
+<!-- Delete Confirmation Modal -->
+<div class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4" id="delete-modal">
+<!-- Backdrop -->
+<div class="absolute inset-0 dimmed-overlay" onclick="toggleModal(false)"></div>
+<!-- Modal Card -->
+<div class="relative bg-surface-container-lowest w-full max-w-md p-8 border-t-4 border-error shadow-2xl scale-in transform transition-all">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-error/10 text-error flex items-center justify-center rounded-full">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg">Hapus Akun Admin?</h2>
+</div>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                Apakah Anda yakin ingin menghapus akun ini? Tindakan ini tidak dapat dibatalkan. Data administratif terkait pengguna ini akan diarsipkan secara permanen.
+            </p>
+<div class="flex flex-col sm:flex-row gap-3">
+<button class="flex-1 bg-error text-on-error py-4 px-6 font-bold uppercase tracking-wider hover:bg-error-accent transition-colors" onclick="confirmDelete()">
+                    Hapus Akun
+                </button>
+<button class="flex-1 border border-outline text-primary py-4 px-6 font-bold uppercase tracking-wider hover:bg-surface-variant/20 transition-colors" onclick="toggleModal(false)">
+                    Batal
+                </button>
+</div>
+</div>
+</div>
+<!-- Notification Toast (Hidden by default) -->
+<div class="fixed bottom-8 right-8 z-[70] translate-y-24 opacity-0 transition-all duration-500" id="toast">
+<div class="bg-primary text-on-primary px-6 py-4 flex items-center gap-3 shadow-xl">
+<span class="material-symbols-outlined text-heritage-gold-deep">check_circle</span>
+<span id="toast-message">Akun berhasil dihapus.</span>
+</div>
+</div>
+<script>
+        function toggleModal(show) {
+            const modal = document.getElementById('delete-modal');
+            const body = document.body;
+            
+            if (show) {
+                modal.classList.remove('hidden');
+                body.classList.add('modal-open');
+                // Subtle scale animation
+                setTimeout(() => {
+                    modal.querySelector('.scale-in').classList.add('scale-100');
+                    modal.querySelector('.scale-in').classList.remove('scale-95');
+                }, 10);
+            } else {
+                modal.classList.add('hidden');
+                body.classList.remove('modal-open');
+            }
+        }
+
+        function confirmDelete() {
+            toggleModal(false);
+            showToast("Akun admin telah berhasil dihapus dari sistem.");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toast-message');
+            msgSpan.textContent = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+        }
+
+        // Keyboard support for modal
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleModal(false);
+        });
+    </script>
+</body></html>

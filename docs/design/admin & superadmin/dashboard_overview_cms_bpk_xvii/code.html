@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BPK XVII - Dashboard Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        body {
+            background-color: #f9f9f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c8c6c5;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-dim": "#dadada",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#e4e2e2",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-background": "#1a1c1c",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-secondary-container": "#785a0f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#ffdf9f",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary": "#775a0e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#e9c16e",
+                        "on-secondary-fixed": "#261a00",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "heritage-gold-deep": "#A3823E",
+                        "primary": "#000000",
+                        "error-accent": "#E21D41",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c7c7",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "section-alt": "#F7F7F7",
+                        "border-subtle": "#E6E6E6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "tertiary-container": "#1b1c1c",
+                        "surface-tint": "#5f5e5e",
+                        "secondary-container": "#fed57f",
+                        "primary-fixed": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary-container": "#858383",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-tertiary-container": "#848483",
+                        "outline": "#747878",
+                        "surface-container": "#eeeeee",
+                        "background": "#f9f9f9"
+                    },
+                    "spacing": {
+                        "stack-xl": "120px",
+                        "stack-md": "40px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "container-max": "1440px",
+                        "stack-lg": "80px",
+                        "margin-tablet": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "nav-link": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-tertiary/80 backdrop-blur-md dark:bg-tertiary/90 border-b border-outline-variant/10">
+<div class="flex items-center gap-8">
+<h1 class="font-headline-md text-headline-md font-bold text-on-tertiary uppercase tracking-wider">BPK XVII</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-nav-link text-nav-link text-secondary border-b-2 border-heritage-gold-deep pb-1" href="#">Beranda</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-on-tertiary transition-colors" href="#">Jelajahi Warisan</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-on-tertiary transition-colors" href="#">Cagar Budaya</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-on-tertiary transition-colors" href="#">OPK</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-on-tertiary transition-colors" href="#">Tentang Kami</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-on-tertiary transition-colors" href="#">Kontak</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-lowest/10 border-none rounded-full px-4 py-2 text-sm text-on-tertiary focus:ring-1 focus:ring-heritage-gold-deep w-64 placeholder:text-on-tertiary/50" placeholder="Cari data..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-on-tertiary/50 text-xl" data-icon="search">search</span>
+</div>
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-on-tertiary" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-heritage-gold-deep flex items-center justify-center text-on-tertiary font-bold">
+                AD
+            </div>
+</div>
+</header>
+<main class="pt-20 min-h-screen pb-stack-lg">
+<!-- Hero Branding -->
+<section class="px-8 mt-12 mb-stack-md">
+<div class="flex flex-col md:flex-row justify-between items-end gap-4">
+<div>
+<div class="w-20 h-0.5 bg-heritage-gold-deep mb-4"></div>
+<h2 class="font-headline-xl text-headline-xl text-primary">Ringkasan Dashboard</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">
+                        Kelola dan awasi pelestarian kekayaan budaya Wilayah XVII melalui pusat kendali digital yang terintegrasi.
+                    </p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 bg-primary text-on-primary font-label-caps text-label-caps uppercase tracking-widest hover:border-heritage-gold-deep border border-transparent transition-all">
+                        Unduh Laporan
+                    </button>
+</div>
+</div>
+</section>
+<!-- Stats Cards Grid -->
+<section class="px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest p-8 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300 group">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-heritage-gold-deep text-3xl" data-icon="castle">castle</span>
+<span class="text-xs font-label-caps text-secondary bg-secondary-fixed px-2 py-1">+12%</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Total Cagar Budaya</h3>
+<div class="font-display-lg text-display-lg-mobile lg:text-[48px] text-primary">1,248</div>
+<p class="text-xs text-on-surface-variant mt-4 font-body-md">Situs, Bangunan, &amp; Kawasan</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container-lowest p-8 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300 group">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-heritage-gold-deep text-3xl" data-icon="history_edu">history_edu</span>
+<span class="text-xs font-label-caps text-secondary bg-secondary-fixed px-2 py-1">+5%</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Total OPK</h3>
+<div class="font-display-lg text-display-lg-mobile lg:text-[48px] text-primary">3,502</div>
+<p class="text-xs text-on-surface-variant mt-4 font-body-md">Objek Pemajuan Kebudayaan</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest p-8 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300 group">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-heritage-gold-deep text-3xl" data-icon="gallery_thumbnail">gallery_thumbnail</span>
+<span class="text-xs font-label-caps text-on-surface-variant bg-surface-variant px-2 py-1">0%</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Total Galeri</h3>
+<div class="font-display-lg text-display-lg-mobile lg:text-[48px] text-primary">84</div>
+<p class="text-xs text-on-surface-variant mt-4 font-body-md">Koleksi Digital Aktif</p>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-surface-container-lowest p-8 border border-border-subtle hover:border-heritage-gold-deep transition-all duration-300 group">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-heritage-gold-deep text-3xl" data-icon="vrpano">vrpano</span>
+<span class="text-xs font-label-caps text-secondary bg-secondary-fixed px-2 py-1">+24%</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-2">Total Virtual Tour</h3>
+<div class="font-display-lg text-display-lg-mobile lg:text-[48px] text-primary">12</div>
+<p class="text-xs text-on-surface-variant mt-4 font-body-md">Pengalaman Imersif</p>
+</div>
+</section>
+<!-- Main Content Area: Table & Activity -->
+<section class="px-8 mt-stack-md grid grid-cols-12 gap-gutter">
+<!-- Recent Activity Table -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 border border-border-subtle shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline-md text-headline-md text-primary">Aktivitas Terkini</h3>
+<button class="text-secondary font-label-caps text-label-caps hover:underline">Lihat Semua</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-border-subtle">
+<th class="py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Tanggal</th>
+<th class="py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Aktivitas</th>
+<th class="py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Jenis Konten</th>
+<th class="py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-subtle">
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="py-5 text-sm text-on-surface-variant">24 Okt 2024</td>
+<td class="py-5 font-semibold text-primary">Registrasi Situs Candi Muaro Jambi</td>
+<td class="py-5"><span class="text-xs px-3 py-1 bg-surface-variant text-on-surface-variant font-label-caps">Cagar Budaya</span></td>
+<td class="py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-heritage-gold-deep"></div>
+<span class="text-sm font-medium">Selesai</span>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="py-5 text-sm text-on-surface-variant">23 Okt 2024</td>
+<td class="py-5 font-semibold text-primary">Pembaruan Metadata Tari Piring</td>
+<td class="py-5"><span class="text-xs px-3 py-1 bg-surface-variant text-on-surface-variant font-label-caps">OPK</span></td>
+<td class="py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary-container"></div>
+<span class="text-sm font-medium">Dalam Proses</span>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="py-5 text-sm text-on-surface-variant">22 Okt 2024</td>
+<td class="py-5 font-semibold text-primary">Upload Foto Virtual Tour Benteng</td>
+<td class="py-5"><span class="text-xs px-3 py-1 bg-surface-variant text-on-surface-variant font-label-caps">Virtual Tour</span></td>
+<td class="py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-heritage-gold-deep"></div>
+<span class="text-sm font-medium">Selesai</span>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-surface-container transition-colors">
+<td class="py-5 text-sm text-on-surface-variant">20 Okt 2024</td>
+<td class="py-5 font-semibold text-primary">Verifikasi Data Naskah Kuno</td>
+<td class="py-5"><span class="text-xs px-3 py-1 bg-surface-variant text-on-surface-variant font-label-caps">Galeri</span></td>
+<td class="py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-error-accent/40"></div>
+<span class="text-sm font-medium">Tertunda</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Featured Card / Sidebar -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-gutter">
+<div class="relative bg-tertiary h-64 overflow-hidden flex flex-col justify-end p-8">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60" data-alt="A cinematic low-angle shot of an ancient stone temple in Indonesia during the golden hour. The sunlight casts long, warm shadows across the intricate carvings, highlighting the rich history and architectural majesty of the heritage site. The atmosphere is quiet, respectful, and highly prestigious, reflecting a modern digital museum aesthetic with deep blacks and golden highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcqghdFr8mc6DvcOqOmrK7SVFR5nzWFDge8RflpYkVOMcnxxnhatxZC8UO6RkSjKs3JgJEFk5gGOS8naec1WhwW4l_VXEk-V1qbWqFWTYz-dIYtp8RUTBK9CXPiEppaZoSDdEjHeZx4nW1fZAQpG7fP0ZyVgZuWmMpW3w72EWEhZQ78C6GqKGGH9qvcjxTsdW5eAg-K1rABSa7wzJbGuR-FtAX93FvPo-pHRp_Wo34oRzUC0yr0zw8sbsqS9Zzx5IEfAhnwvfpK8w_"/>
+<div class="relative z-10">
+<div class="w-12 h-1 bg-heritage-gold-deep mb-4"></div>
+<h4 class="font-headline-md text-headline-md text-on-tertiary">Edukasi Warisan</h4>
+<p class="text-sm text-on-tertiary/70 mt-2">Dapatkan materi pelatihan kurasi digital terbaru untuk staf wilayah.</p>
+<button class="mt-4 text-heritage-gold-deep font-label-caps text-label-caps flex items-center gap-2 group">
+                            Mulai Belajar <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="bg-surface-container p-8">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-6">Statistik Distribusi</h4>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="font-medium">Sumatera Utara</span>
+<span class="text-on-surface-variant">42%</span>
+</div>
+<div class="w-full h-1.5 bg-outline-variant/30 overflow-hidden">
+<div class="h-full bg-heritage-gold-deep w-[42%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="font-medium">Riau</span>
+<span class="text-on-surface-variant">28%</span>
+</div>
+<div class="w-full h-1.5 bg-outline-variant/30 overflow-hidden">
+<div class="h-full bg-primary w-[28%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="font-medium">Kepulauan Riau</span>
+<span class="text-on-surface-variant">30%</span>
+</div>
+<div class="w-full h-1.5 bg-outline-variant/30 overflow-hidden">
+<div class="h-full bg-secondary w-[30%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-8 grid grid-cols-12 gap-gutter bg-tertiary dark:bg-primary-container border-t-2 border-heritage-gold-deep">
+<div class="col-span-12 lg:col-span-4 mb-8 lg:mb-0">
+<h2 class="font-headline-md text-headline-md text-heritage-gold-deep mb-4">BPK XVII</h2>
+<p class="font-body-md text-body-md text-on-tertiary/60 max-w-sm">
+                Pelestarian kebudayaan adalah upaya menjaga identitas bangsa untuk masa depan yang lebih bermartabat.
+            </p>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<h4 class="font-label-caps text-label-caps text-on-tertiary uppercase tracking-widest mb-6">Tautan Cepat</h4>
+<ul class="space-y-3 font-body-md text-body-md">
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Peta Situs</a></li>
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Arsip Digital</a></li>
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Publikasi</a></li>
+</ul>
+</div>
+<div class="col-span-6 lg:col-span-2">
+<h4 class="font-label-caps text-label-caps text-on-tertiary uppercase tracking-widest mb-6">Bantuan</h4>
+<ul class="space-y-3 font-body-md text-body-md">
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Kebijakan Privasi</a></li>
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Syarat &amp; Ketentuan</a></li>
+<li><a class="text-on-tertiary/60 hover:text-on-tertiary transition-all" href="#">Kontak Kami</a></li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-4 flex flex-col lg:items-end">
+<h4 class="font-label-caps text-label-caps text-on-tertiary uppercase tracking-widest mb-6">Ikuti Kami</h4>
+<div class="flex gap-4 mb-8">
+<a class="w-10 h-10 border border-on-tertiary/20 flex items-center justify-center hover:bg-heritage-gold-deep transition-all" href="#">
+<span class="material-symbols-outlined text-on-tertiary text-lg" data-icon="share">share</span>
+</a>
+<a class="w-10 h-10 border border-on-tertiary/20 flex items-center justify-center hover:bg-heritage-gold-deep transition-all" href="#">
+<span class="material-symbols-outlined text-on-tertiary text-lg" data-icon="public">public</span>
+</a>
+</div>
+<p class="font-body-md text-body-md text-on-tertiary/60 text-sm lg:text-right">
+                © 2024 Balai Pelestarian Kebudayaan Wilayah XVII. Kementerian Kebudayaan Republik Indonesia.
+            </p>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

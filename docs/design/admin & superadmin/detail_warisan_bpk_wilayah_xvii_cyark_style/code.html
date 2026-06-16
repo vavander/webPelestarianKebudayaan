@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Candi Borobudur | BPK XVII - Balai Pelestarian Kebudayaan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#000000",
+                        "background": "#f9f9f9",
+                        "surface-container": "#eeeeee",
+                        "heritage-gold-deep": "#A3823E",
+                        "surface-tint": "#5f5e5e",
+                        "secondary-container": "#fed57f",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#1b1c1c",
+                        "surface-container-low": "#f3f3f4",
+                        "inverse-primary": "#c8c6c5",
+                        "primary-fixed": "#e5e2e1",
+                        "on-surface-variant": "#444748",
+                        "primary-container": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2f3131",
+                        "tertiary-fixed": "#e4e2e2",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "section-alt": "#F7F7F7",
+                        "secondary": "#775a0e",
+                        "on-tertiary-container": "#848483",
+                        "surface-container-high": "#e8e8e8",
+                        "error-container": "#ffdad6",
+                        "primary": "#000000",
+                        "on-surface": "#1a1c1c",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#785a0f",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#858383",
+                        "on-background": "#1a1c1c",
+                        "outline": "#747878",
+                        "inverse-on-surface": "#f0f1f1",
+                        "secondary-fixed": "#ffdf9f",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dadada",
+                        "secondary-fixed-dim": "#e9c16e",
+                        "on-secondary-fixed": "#261a00",
+                        "on-primary-fixed-variant": "#474646",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#1c1b1b",
+                        "border-subtle": "#E6E6E6",
+                        "surface": "#f9f9f9",
+                        "error-accent": "#E21D41",
+                        "surface-bright": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "40px",
+                        "stack-lg": "80px",
+                        "margin-mobile": "20px",
+                        "margin-tablet": "40px",
+                        "gutter": "24px",
+                        "container-max": "1440px",
+                        "stack-xl": "120px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-xl": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "nav-link": ["Inter"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "nav-link": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrim-bottom {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+        }
+        .text-shadow-sm {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #A3823E; }
+        .masonry-item:hover img { transform: scale(1.05); transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-heritage-gold-deep selection:text-white">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-tertiary/80 backdrop-blur-md dark:bg-tertiary/90 border-b border-outline-variant/10">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-bold text-on-tertiary uppercase tracking-wider" href="#">BPK XVII</a>
+<div class="hidden md:flex items-center gap-6">
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors" href="#">Beranda</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors" href="#">Jelajahi Warisan</a>
+<a class="font-nav-link text-nav-link text-secondary border-b-2 border-heritage-gold-deep pb-1" href="#">Cagar Budaya</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors" href="#">OPK</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary transition-colors" href="#">Tentang Kami</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-tertiary hover:text-secondary duration-300">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="md:hidden text-on-tertiary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-black/40 z-10"></div>
+<img alt="Candi Borobudur at Sunrise" class="absolute inset-0 w-full h-full object-cover" data-alt="A cinematic, wide-angle shot of Borobudur Temple during the golden hour of sunrise. The ancient stone stupas are silhouetted against a vibrant orange and purple sky, with mist clinging to the lush tropical valley below. The scene is illuminated by warm, directional sunlight that creates long shadows and a sense of profound spiritual peace. The visual style is high-end architectural photography, emphasizing the scale and historical grandeur of this UNESCO world heritage site." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3viHlOLlsBNMcoTY9dLKUnFaclHO8iSb3hEKE7esuhTYw9e72vfE8JtTemWxDAjo-qmscy6Sh-TSSX9oqYtWdUL1fY3dfGIbP7BntU3rvn5UU9Jt4sYTLWpZ4Jn04uM3kV01c7bkLvSbV8dIs54-Eima4eNFrZz9ukO1Jx5lEjwjEQjq14uhNbX1FqNlFcg4zxxtl0LKkHXDpJnrb-1HYf41SZc9jvy38rnJL7e_pzIzuNRmvShCAvEByYTw8dv1jLCZt7dakaeTX"/>
+<div class="relative z-20 w-full max-w-container-max px-margin-desktop mt-20">
+<div class="grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 lg:col-span-7 bg-white/10 backdrop-blur-xl p-stack-md border border-white/20 shadow-2xl animate-fade-in-up">
+<div class="mb-4">
+<span class="font-label-caps text-label-caps text-heritage-gold-deep uppercase tracking-[0.2em]">Cagar Budaya Nasional</span>
+<div class="w-12 h-[2px] bg-heritage-gold-deep mt-2"></div>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-white mb-4">Candi Borobudur</h1>
+<div class="flex items-center gap-2 text-white/80 mb-6 font-nav-link">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Magelang, Jawa Tengah, Indonesia</span>
+</div>
+<p class="font-body-lg text-body-lg text-white/90 max-w-xl mb-8 leading-relaxed">
+                        Mahakarya arsitektur Buddha abad ke-9 yang berdiri kokoh sebagai monumen Buddha terbesar di dunia. Terdiri dari sembilan platform bertumpuk, dihiasi dengan 2.672 panel relief dan 504 arca Buddha.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-white text-black px-8 py-3 font-nav-link font-bold uppercase tracking-wider hover:bg-heritage-gold-deep hover:text-white transition-all duration-300">
+                            Baca Selengkapnya
+                        </button>
+<button class="border border-white/30 text-white px-8 py-3 font-nav-link font-bold uppercase tracking-wider hover:border-white hover:bg-white/10 transition-all duration-300 flex items-center gap-2">
+<span class="material-symbols-outlined">map</span>
+                            Lihat Lokasi
+                        </button>
+</div>
+</div>
+<div class="hidden lg:block lg:col-span-4 lg:col-start-9">
+<div class="bg-white p-4 shadow-2xl relative">
+<div class="aspect-square bg-surface-container overflow-hidden">
+<img alt="Maps Preview" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-location="Borobudur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGkSrjEBVmEGL9GHh47N6DSuz-IBlSEhaw4YmmMHpKZ_IWL3N07Qwbot6pBCYwnvQg6D3oMN6wVPxv_09YLyItVWI7Ge9sGqO4ylw0CSI0hLCPxFwNcuo6CZT0oCZuDvdCD4S6Pd4lgEzBFplFw7ykk-Vk6h86YTtz3TIMhxGeP2RwmfukJIWkOTLP11dPUpIER50rBv2G1g6BrHzc6-t4FDjXhRIDNnvGLhIS2W5YGlT0BymW6Ut_7kJCN65oLfPsqX1-JyRqmyaB"/>
+</div>
+<div class="mt-4 flex justify-between items-center">
+<div>
+<p class="font-label-caps text-[10px] text-outline uppercase">Koordinat</p>
+<p class="font-body-md text-sm text-on-surface">7.6079° S, 110.2038° E</p>
+</div>
+<a class="text-heritage-gold-deep hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined">open_in_new</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Multimedia Interaction Bar -->
+<div class="relative z-30 -mt-16 px-margin-desktop max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-8 border-b-4 border-heritage-gold-deep shadow-lg hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-4xl text-heritage-gold-deep mb-4" style="font-variation-settings: 'FILL' 1;">3d_rotation</span>
+<h3 class="font-headline-md text-xl mb-2">Virtual Tour 3D</h3>
+<p class="text-on-surface-variant text-sm mb-6">Rasakan pengalaman imersif mengelilingi candi dari kenyamanan rumah Anda.</p>
+<button class="mt-auto border border-primary px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all">Jelajahi</button>
+</div>
+<div class="bg-white p-8 border-b-4 border-heritage-gold-deep shadow-lg hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-4xl text-heritage-gold-deep mb-4">play_circle</span>
+<h3 class="font-headline-md text-xl mb-2">Video Sinematik</h3>
+<p class="text-on-surface-variant text-sm mb-6">Dokumentasi audiovisual tentang sejarah, restorasi, dan filosofi Borobudur.</p>
+<button class="mt-auto border border-primary px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all">Tonton</button>
+</div>
+<div class="bg-white p-8 border-b-4 border-heritage-gold-deep shadow-lg hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-4xl text-heritage-gold-deep mb-4">photo_library</span>
+<h3 class="font-headline-md text-xl mb-2">Galeri Foto</h3>
+<p class="text-on-surface-variant text-sm mb-6">Koleksi arsip digital dan fotografi modern panel relief serta arca.</p>
+<button class="mt-auto border border-primary px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all">Lihat Galeri</button>
+</div>
+</div>
+</div>
+<!-- Main Content Body -->
+<main class="py-stack-xl max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Text Description -->
+<div class="col-span-12 lg:col-span-8 lg:col-start-3 mb-stack-lg">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-[2px] bg-heritage-gold-deep"></div>
+<h2 class="font-headline-lg text-headline-lg">Tentang Candi Borobudur</h2>
+</div>
+<div class="prose prose-lg max-w-none space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface/80 first-letter:text-5xl first-letter:font-headline-xl first-letter:text-heritage-gold-deep first-letter:mr-3 first-letter:float-left">
+                        Candi Borobudur dibangun pada masa pemerintahan Dinasti Syailendra antara tahun 780 dan 840 Masehi. Lokasinya yang dikelilingi oleh Gunung Merapi dan Merbabu di sebelah timur, serta Gunung Sindoro dan Sumbing di sebelah barat, menjadikannya pusat spiritual yang megah di tengah bentang alam Jawa yang subur.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface/80">
+                        Struktur candi ini merupakan representasi kosmos dalam ajaran Buddha. Terbagi menjadi tiga tingkatan: Kamadhatu (dunia keinginan), Rupadhatu (dunia rupa), dan Arupadhatu (dunia tanpa rupa). Pengunjung yang mendaki candi secara simbolis melakukan perjalanan menuju pencerahan spiritual melalui relief-relief yang menggambarkan hukum karma dan kehidupan Buddha.
+                    </p>
+<blockquote class="border-l-4 border-heritage-gold-deep pl-6 my-10 italic font-headline-md text-2xl text-secondary py-2">
+                        "Borobudur bukan sekadar tumpukan batu, melainkan kitab suci yang dipahat, menceritakan perjalanan manusia menuju kesempurnaan batin."
+                    </blockquote>
+<p class="font-body-lg text-body-lg text-on-surface/80">
+                        Setelah berabad-abad terkubur di bawah abu vulkanik dan pertumbuhan hutan yang lebat, candi ini ditemukan kembali pada tahun 1814 oleh Sir Thomas Stamford Raffles. Melalui program restorasi besar-besaran oleh Pemerintah Indonesia dan UNESCO pada tahun 1970-an, Borobudur kini berdiri sebagai salah satu situs warisan dunia paling berharga.
+                    </p>
+</div>
+</div>
+<!-- Gallery Masonry -->
+<div class="col-span-12 mb-stack-xl">
+<div class="flex items-center justify-between mb-8">
+<h3 class="font-headline-md text-2xl">Galeri Visual</h3>
+<div class="h-[1px] flex-grow bg-outline-variant/30 mx-8"></div>
+<button class="font-label-caps text-heritage-gold-deep hover:underline">Lihat Semua Arsip</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="md:col-span-2 md:row-span-2 relative group overflow-hidden masonry-item">
+<img alt="Relief Detail" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A detailed, close-up photograph of the intricate stone carvings on the walls of Borobudur Temple. The relief depicts a scene from ancient Javanese life with figures in traditional attire, deeply carved with incredible precision. Soft, side lighting accentuates the depth and texture of the volcanic rock. The overall tone is historical and archival, captured with a professional macro lens to highlight the artistic craftsmanship of the 9th century." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxDKI3DUuok7R_xalXcPJ0iBKPvuFXtynytdWeA6YoJMRBsZni6un0-pqNtjv7vn95YP8B8rRqOxVVNmPMlSzZQ8BOfaNcJxUCxLX3hWh0p4p3HyUFoU7BCWP-TV0zdp6_Rbii460iTL3HMfPWDKs1CUQX-_YX_dfojdQdbL4bFD2wft1e4OCzpcmcD7C7C5gtkQ3XLYdBaHOH3DsXYo7lY7TUQSM6DCOqGL8Zr_PoGdc25h0KWvOTkbJP924Z-pXm7eN7dY6dqYZ3"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6 scrim-bottom">
+<span class="text-white font-headline-md">Detail Relief Karmawibhangga</span>
+</div>
+</div>
+<div class="relative group overflow-hidden masonry-item h-64">
+<img alt="Stupa" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A striking vertical composition of a large stone stupa at Borobudur, framed against a clear blue sky. The weathered gray stone is textured and rich with history, showing the iconic perforated pattern that reveals a Buddha statue inside. The lighting is bright and clear, emphasizing the geometric purity and monumental scale of the architecture. The style is minimalist and focused, presenting the artifact as a singular object of veneration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgWI2U-DhQAgkF4o7Z78sa2hq4f2GdoegmzMLscwyLChK6uHC4KURzPAsIJaeHkXCjBj6CxkefCrir9uamtfR944HwzmXb2KcJfcU2XEj-u9RoQLG0tttxxehYxgJ_abkxavCV5MpPvEN1sg70wB9IFcuzoB_U72GwOCUxzBXmsEX0B4ghuh5T_n2Hsi-c6XUUc7ZsUGvN8DlEM8tSJSRNsQgYb62wgJvBsyTX9LhltPo1oUEmzh1AHojedQQMNkrtWlb7tV2Qfdnn"/>
+</div>
+<div class="relative group overflow-hidden masonry-item h-64">
+<img alt="Landscape" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A breathtaking landscape view from the top terrace of Borobudur, looking out over the dense tropical canopy and towards the distant volcanic peaks shrouded in morning mist. Several stupas are visible in the foreground, providing context and depth. The color palette is dominated by lush greens and soft blues, creating a peaceful, meditative atmosphere. The high-end digital photography style captures the ethereal beauty of the Indonesian sunrise." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_ka-i0wabrT-TMS_t8-cRVywWX67fQNDNdzfFATEptj64qt5YnAryKtH295Wpi2Ag8lAA9PufqLC0x8TlA2EnmHTUQeTtibolmzK-Eoyox7PgQsbulZRDGoENxOVx_-fgIKUKRVl0fhXsdK6b-UPvt4tT2IGH67TmdRV91OM2GVTr5ik7Hs4leeViACpXxMxGI4hSoeqSPYbaZhItZmkIziI4t-JXhurj2epp9uKhBbuco-75OSvW4A_vHWmiexn9qS4iYrEdTuHf"/>
+</div>
+<div class="md:col-span-2 relative group overflow-hidden masonry-item h-80">
+<img alt="Statue" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A serene portrait of a stone Buddha statue sitting in the dhyana mudra (meditation) position, partially exposed within an open stupa at Borobudur. The soft light of dusk gently illuminates the calm expression and the delicate details of the facial features. The background is a soft-focus blur of other stupas and the evening sky, creating a cinematic and spiritual mood. The image focuses on themes of tranquility and enduring heritage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVFK5elIFbcx47PH4YFY5BTM_yyHShP43TAzUXTTYBe3mMZr-N1JsxjYc8vGgZgtFJoTdpwQZRTMSak8BIeoBAk9aL3pXQOLhfv8eN5fMIlc1e9Krpe7jnC3Q2slYgUEpPWJyZsQ3GGxIWYn6PJNB21q71zsRxVTh9iLeTFTHxjpzW9cPTj78gQ6CBrS8sy8zLouBf1xySYQobOVkWJ3gL7Wbn6kagPmYf5A9R1neG6bvXxknAZXIVkLNgKP17lADE41TzzNqRos34"/>
+</div>
+</div>
+</div>
+<!-- Virtual 3D Section -->
+<div class="col-span-12 mb-stack-xl bg-primary-container p-12 text-on-primary">
+<div class="grid grid-cols-12 gap-gutter items-center">
+<div class="col-span-12 lg:col-span-4">
+<span class="font-label-caps text-heritage-gold-deep mb-4 block">Interactive Experience</span>
+<h2 class="font-headline-lg text-headline-lg mb-6">Penjelajahan 3D Interaktif</h2>
+<p class="text-on-primary/70 mb-8">Gunakan mouse atau sentuhan untuk menelusuri detail struktur arsitektur Candi Borobudur melalui model fotogrametri resolusi tinggi.</p>
+<ul class="space-y-4 mb-8">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-heritage-gold-deep">check_circle</span>
+<span>Model Akurasi Milimeter</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-heritage-gold-deep">check_circle</span>
+<span>Anotasi Sejarah Digital</span>
+</li>
+</ul>
+<button class="bg-heritage-gold-deep text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-secondary transition-all">Mulai Tur</button>
+</div>
+<div class="col-span-12 lg:col-span-8">
+<div class="aspect-video bg-black/20 relative flex items-center justify-center border border-white/10 group cursor-pointer">
+<img alt="3D Preview" class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale group-hover:opacity-50 transition-opacity" data-alt="A stylized 3D wireframe render of Borobudur Temple, showing its complex geometric layers and stupas. The wireframe glows with a soft golden light against a deep black background, suggesting a digital reconstruction or a architectural blueprint. Floating data points and lines of light connect various parts of the structure, creating a modern, high-tech museum aesthetic that blends ancient history with cutting-edge technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOhs2YL3pmgMRYpAzpzsr1cjyNYcRf-UimVTqe-1vLqpIhVnvJK_RDSww_6PPW_22gM5lbBLhKgAtT7QbNMa2e7_yDGnOHzoMa2zZ6cf7usT_UPLGU_48hf8NelKKSa-tC_imVoITj1qDFSytUfGIQoNBuLW886LRcBgvWTrQkAN2zSnku-ckDKY29T4ztTGTucbBqhvSRHt_VnxxBZlU9joYg54-CoUj7PQuqDkjs2pUKEIhLq8ExTMdN98m3rkpGN3AYfMewQD51"/>
+<div class="z-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-7xl text-white/50 mb-4">view_in_ar</span>
+<p class="font-label-caps text-white/50">Klik untuk memuat viewer 3D</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Video Section -->
+<div class="col-span-12 lg:col-span-10 lg:col-start-2 mb-stack-xl">
+<div class="text-center mb-12">
+<h2 class="font-headline-lg text-headline-lg mb-4">Video Dokumentasi</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto">Saksikan perjalanan sejarah dan upaya pelestarian yang dilakukan oleh tim ahli kami.</p>
+</div>
+<div class="aspect-video bg-surface-container relative shadow-2xl overflow-hidden group">
+<img alt="Video Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" data-alt="A wide, cinematic drone shot of the entire Borobudur complex surrounded by its vast manicured gardens and tropical forest. The low-angled morning sun casts long, dramatic shadows from the stupas across the temple's platforms. The image has a calm, epic quality, resembling a frame from a high-budget cultural documentary. The colors are natural and vibrant, emphasizing the lush green landscape and the warm gray of the ancient stone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw-rRB6KJvtwYYhiuI9DhuUurwL0QbyyuzefNjWtrRfyb42QrfTjA7ao7MjDUPv-zn2hlrhcwi7U4mzOP1RrtEuIIH07WvMCNiMnPOnc0uiz4d-F9Ai8OkFa6glPEUyj9SISPxM578nGbdfO_s5EElF5x6bHCdceESgZDyQ6Whm7dfgqIS6cNRaYbor2LJhuUWrv1adpzb8kbvb-zskTFQSqmDGuaPbHB2EuJJdf3zyqaNPaWNWmuYtjfiCqBVZKXONr0eSjXok9CJ"/>
+<div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+<button class="w-24 h-24 rounded-full bg-heritage-gold-deep text-white flex items-center justify-center hover:scale-110 transition-transform group-hover:bg-secondary">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-8 scrim-bottom">
+<h3 class="text-white font-headline-md text-2xl">Restorasi Borobudur: Menjaga Warisan Dunia</h3>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Related Content -->
+<section class="bg-section-alt py-stack-xl">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex items-center justify-between mb-12">
+<h2 class="font-headline-lg text-headline-lg">Warisan Budaya Lainnya</h2>
+<div class="flex gap-4">
+<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 border border-outline-variant flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Related Card 1 -->
+<div class="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Candi Prambanan" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A stunning view of the towering spires of Prambanan Temple at sunset. The intricate stone carvings are highlighted by the warm, golden light of the setting sun, while the sky is painted in shades of orange and pink. The composition is balanced and elegant, showcasing the majestic Hindu temple complex in Central Java. The visual style is premium travel photography, focusing on architectural symmetry and atmospheric lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQFxX_Y9XXJIiFRLFH5-TaHjDuvtQdJTJwcxnT42iY13Bq2DX8xeeEK1RGIwaUOWCdN6H7NzMCYoRIBGywtwfKsnQsOB7Jqjg9G6xXkWClydetVSns17mT0D3K28LDOVD_TfgFUQ9TFLLiQglVvlEH1IzeozAdv5VCBuBb9O7j5HaM4NXNwvCd4r5zYk7vj-A6Lyc0IJO7KoLMsV-y8z4vyTK4USgTQGCL9ISnX0ErkM8cb1UTwUR57biTFbJ8P-uNkG9xWBJAfVol"/>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-[10px] text-heritage-gold-deep uppercase">Yogyakarta</span>
+<h3 class="font-headline-md text-lg mt-2 group-hover:text-heritage-gold-deep transition-colors">Candi Prambanan</h3>
+<p class="text-sm text-on-surface-variant mt-4 line-clamp-2">Kompleks candi Hindu terbesar di Indonesia yang dibangun pada abad ke-9.</p>
+</div>
+</div>
+<!-- Related Card 2 -->
+<div class="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Sangiran" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An atmospheric indoor shot of a modern museum display featuring prehistoric fossils at the Sangiran Early Man Site. The fossils are showcased in sleek, glass-enclosed pedestals with focused spotlighting that creates dramatic highlights and shadows. The background is a dark, minimalist gallery wall, emphasizing the scientific and historical significance of the artifacts. The overall mood is educational and sophisticated, following a modern museum design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcN113GqDQHLTwQEXqXVtv3che0ztIz98Ck96dRKM6FTIeZEUPe_Hn1ER_p5tk4vhbdGQxCixPNc-5fgSsB0o44LHLd4yPS_MMXhC6p6sqwAM9u1yzwHQYN4ibeJ4ybu7tPM4YZ22O1X0rxV1ccqu4SJQZvbPjQKsnFByQdoOACpjE8pvks9oWQ-QvhR4moGsaIXz06MrFG7NjtPRLycTQqq_RxJsDB1uBXC4Pra0K9aeCuQFE7eeLheDE4rDKUjcbBHsfxjuWh-d4"/>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-[10px] text-heritage-gold-deep uppercase">Jawa Tengah</span>
+<h3 class="font-headline-md text-lg mt-2 group-hover:text-heritage-gold-deep transition-colors">Situs Sangiran</h3>
+<p class="text-sm text-on-surface-variant mt-4 line-clamp-2">Situs arkeologi penting bagi pemahaman evolusi manusia di Asia.</p>
+</div>
+</div>
+<!-- Related Card 3 -->
+<div class="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Kota Lama" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A picturesque street view of the 'Kota Lama' or Old Town in Semarang, featuring well-preserved Dutch colonial architecture. The buildings have elegant arched windows and white facades, with vintage-style street lamps lining the cobblestone paths. The lighting is soft and warm, suggesting a quiet afternoon. The style is classic architectural heritage, capturing the European-influenced history of maritime trade in Indonesia." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXtYNfgi54d9BvMroO8BTrq3ipC4A-Fx5wFVqhmd9uEjLdB_RPZ3KFtFIaFCJBOKsd4ao6b_MAoNYqrQa5BTM2xOvrNFAYVySB4AhoN4pEXLplkwbui6wn-5mYMhIz7qkIJXs1ozAZJTU7MSHVQL0PdQeUagu-SuYhxmQlWf7G-q1dlMrlBO6UZttc1ajmGPLEyWA6tnz-yAJ8INnV0g57-bwwzk5eV_OS9vjHQYuvIsKSX1iA4VySLR_8WVsJHYpzYO1jacldhFCJ"/>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-[10px] text-heritage-gold-deep uppercase">Semarang</span>
+<h3 class="font-headline-md text-lg mt-2 group-hover:text-heritage-gold-deep transition-colors">Kota Lama Semarang</h3>
+<p class="text-sm text-on-surface-variant mt-4 line-clamp-2">Kawasan cagar budaya dengan arsitektur kolonial yang dijuluki Little Netherland.</p>
+</div>
+</div>
+<!-- Related Card 4 -->
+<div class="bg-white group cursor-pointer shadow-sm hover:shadow-xl transition-all">
+<div class="aspect-[4/3] overflow-hidden">
+<img alt="Candi Sukuh" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A view of the unique pyramid-shaped structure of Candi Sukuh, located on the slopes of Mount Lawu. The ancient stone temple is surrounded by misty mountains and tall pine trees. The architecture is distinct from other Javanese temples, resembling Mayan pyramids. The lighting is moody and overcast, enhancing the mysterious and spiritual character of the site. The photography is clean and wide, focusing on the integration of architecture and landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtcaUzVmW1fhH3w-EqRCAWQv8esP49EkTnybIx2LhQ4cs-o6Zr3uBky3jPHobVppkuk4ysjSK1mngk8GyLVlwKM5BE0UWYm26azmArsy9Sdz6msX6FFdpdYpLV-ilH8smieOIhgHYbxTLfcvw7kgQAmUjO68Cvzh-J8XaKytNPPuNbxAXuApcgp3EPu0pIAeKuBRZqX76wzQIeESHsnHs697resJW6XZh1NSDRUl9T-A4WUGjgqsMrqrTIAtOVaXssXJJnn3LQmrXS"/>
+</div>
+<div class="p-6">
+<span class="font-label-caps text-[10px] text-heritage-gold-deep uppercase">Karanganyar</span>
+<h3 class="font-headline-md text-lg mt-2 group-hover:text-heritage-gold-deep transition-colors">Candi Sukuh</h3>
+<p class="text-sm text-on-surface-variant mt-4 line-clamp-2">Candi Hindu dengan arsitektur unik menyerupai piramida di lereng Gunung Lawu.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-tertiary text-on-tertiary py-stack-lg px-margin-desktop border-t-2 border-heritage-gold-deep">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<div class="col-span-12 lg:col-span-4 mb-8 lg:mb-0">
+<h2 class="font-headline-md text-headline-md text-heritage-gold-deep mb-6">BPK XVII</h2>
+<p class="font-body-md text-on-tertiary/60 mb-8 max-w-sm">
+                    Balai Pelestarian Kebudayaan Wilayah XVII berkomitmen untuk melestarikan, mendokumentasikan, dan mempromosikan warisan luhur bangsa untuk generasi masa depan.
+                </p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-heritage-gold-deep transition-all" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-heritage-gold-deep transition-all" href="#">
+<span class="material-symbols-outlined text-sm">mail</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-heritage-gold-deep transition-all" href="#">
+<span class="material-symbols-outlined text-sm">alternate_email</span>
+</a>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 lg:col-span-2 mb-8 lg:mb-0">
+<h4 class="font-label-caps text-white mb-6 uppercase tracking-widest">Tautan</h4>
+<ul class="space-y-4 font-body-md">
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Beranda</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Cagar Budaya</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">OPK</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Galeri Arsip</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-4 lg:col-span-2 mb-8 lg:mb-0">
+<h4 class="font-label-caps text-white mb-6 uppercase tracking-widest">Bantuan</h4>
+<ul class="space-y-4 font-body-md">
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Kontak Kami</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Kebijakan Privasi</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Syarat &amp; Ketentuan</a></li>
+<li><a class="text-on-tertiary/60 hover:text-heritage-gold-deep transition-all" href="#">Peta Situs</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-4 lg:col-span-4">
+<h4 class="font-label-caps text-white mb-6 uppercase tracking-widest">Alamat</h4>
+<p class="text-on-tertiary/60 leading-relaxed mb-6">
+                    Jl. Kebudayaan No. 17, <br/>
+                    Yogyakarta, Indonesia 55123<br/>
+                    Telp: (0274) 555-0123
+                </p>
+<div class="p-4 bg-white/5 border border-white/10">
+<p class="text-xs text-on-tertiary/40 italic">Layanan pengaduan masyarakat beroperasi Senin - Jumat 08:00 - 16:00 WIB.</p>
+</div>
+</div>
+<div class="col-span-12 mt-stack-md pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-on-tertiary/40">© 2024 Balai Pelestarian Kebudayaan Wilayah XVII. Kementerian Kebudayaan Republik Indonesia.</p>
+<div class="flex gap-6">
+<img alt="Kemdikbud" class="h-10 grayscale brightness-200 opacity-50 hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEz2TpmRGLWv2Zox-hLfT27ROqP4_Co8BRGvoX4d1KRim2rrLN_TxLE7AWKVDxpzuZjPmkc9YnkJYjpeWSCb3zbdRqaJLPOzuaaYBqASwLzM92XaVvULEMffgVPQCXLEVpgwI1N-Zag_fZECEJu8304L9aCTQl_PQdeMNFTbr1MAPUgQCMH4Q6sdOOIcWu4Qf7FhgZDyqBgpFkXsEINbdpPgdIF-ZZkUyWklxfiY70SU0-q_NKOCMHy1amRS_bZMT4Nb_72RrG9H2w"/>
+<img alt="UNESCO" class="h-10 grayscale brightness-200 opacity-50 hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDt6U8OjYxWv_NXNQYl4eG1-DHnbO7-WTifbmpmzINuc3W0rSe5jMo5pZof3UhGpvvi0XTC8rwLTtbcbQ0H60pEF2leOaFcLrbb3xrmok8_N_zu40MLrcSuO3fCW-A1Btxd80fTG8sVYhJRLuxRMRH9KVbpB8BfV-ZpInH8VxE-qkhGE4z3AFfffHxAw-69kOjO1EOmGPIwZvapN9qNk05l5FAtq-bZwgfkDfmcN7GTLSt038rP1e1JaSvbwHaer1D-bw4PHFUvrH8"/>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions and effects
+        document.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('h-16', 'bg-tertiary/95');
+                nav.classList.remove('h-20', 'bg-tertiary/80');
+            } else {
+                nav.classList.add('h-20', 'bg-tertiary/80');
+                nav.classList.remove('h-16', 'bg-tertiary/95');
+            }
+        });
+
+        // Simple Fade-in animation for scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in', 'fade-in', 'duration-1000', 'slide-in-from-bottom-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('main > div, section').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Cagar Budaya | BPK XVII CMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Custom scrollbar for a museum-like feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A3823E;
+        }
+        .editor-min-h {
+            min-height: 300px;
+        }
+        .drag-over {
+            border-color: #A3823E !important;
+            background-color: rgba(163, 130, 62, 0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "surface-dim": "#dadada",
+                        "tertiary": "#000000",
+                        "tertiary-fixed": "#e4e2e2",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-background": "#1a1c1c",
+                        "inverse-on-surface": "#f0f1f1",
+                        "on-secondary-container": "#785a0f",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#ffdf9f",
+                        "inverse-primary": "#c8c6c5",
+                        "secondary": "#775a0e",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#e9c16e",
+                        "on-secondary-fixed": "#261a00",
+                        "on-surface-variant": "#444748",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "heritage-gold-deep": "#A3823E",
+                        "primary": "#000000",
+                        "error-accent": "#E21D41",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c7c7",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-surface": "#2f3131",
+                        "section-alt": "#F7F7F7",
+                        "border-subtle": "#E6E6E6",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1c1b1b",
+                        "tertiary-container": "#1b1c1c",
+                        "surface-tint": "#5f5e5e",
+                        "secondary-container": "#fed57f",
+                        "primary-fixed": "#e5e2e1",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-fixed-variant": "#474646",
+                        "on-primary-container": "#858383",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f3f3f4",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-tertiary-container": "#848483",
+                        "outline": "#747878",
+                        "surface-container": "#eeeeee",
+                        "background": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-xl": "120px",
+                        "stack-md": "40px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "container-max": "1440px",
+                        "stack-lg": "80px",
+                        "margin-tablet": "40px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "nav-link": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "nav-link": ["14px", {"lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-20 bg-tertiary/80 backdrop-blur-md dark:bg-tertiary/90 border-b border-outline-variant/10">
+<div class="flex items-center gap-12">
+<a class="font-headline-md text-headline-md font-bold text-on-tertiary uppercase tracking-wider" href="#">BPK XVII</a>
+<div class="hidden md:flex gap-8">
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Beranda</a>
+<a class="font-nav-link text-nav-link text-secondary border-b-2 border-heritage-gold-deep pb-1" href="#">Cagar Budaya</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Jelajahi Warisan</a>
+<a class="font-nav-link text-nav-link text-on-tertiary/80 hover:text-secondary duration-300 transition-colors" href="#">Tentang Kami</a>
+</div>
+</div>
+<div class="flex items-center gap-6 text-on-tertiary">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="search">search</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-stack-xl px-margin-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="mb-12 border-l-4 border-heritage-gold-deep pl-6">
+<h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Editor Cagar Budaya</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Arsipkan dan lestarikan warisan budaya Indonesia dengan detail yang presisi melalui antarmuka kurasi digital kami.</p>
+</header>
+<form class="grid grid-cols-12 gap-gutter">
+<!-- Sidebar Navigation (Anchor Links) -->
+<aside class="col-span-3 sticky top-32 h-fit space-y-4">
+<nav class="flex flex-col gap-2">
+<a class="p-3 text-secondary font-bold border-l border-heritage-gold-deep bg-surface-container-low transition-all" href="#informasi-dasar">1. Informasi Dasar</a>
+<a class="p-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-all" href="#hero-section">2. Hero Section</a>
+<a class="p-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-all" href="#lokasi">3. Lokasi</a>
+<a class="p-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-all" href="#deskripsi">4. Deskripsi</a>
+<a class="p-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-all" href="#media">5. Media &amp; 3D Tour</a>
+<a class="p-3 text-on-surface-variant hover:text-secondary hover:bg-surface-container-low transition-all" href="#galeri">6. Galeri Foto</a>
+</nav>
+<div class="mt-8 p-6 bg-surface-container rounded-lg border border-border-subtle">
+<span class="font-label-caps text-label-caps text-on-secondary-fixed-variant mb-4 block">STATUS PENERBITAN</span>
+<div class="flex items-center gap-3 mb-6">
+<div class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></div>
+<span class="font-medium">Draf Disimpan</span>
+</div>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary text-on-primary py-3 px-6 font-semibold hover:bg-secondary transition-colors" type="submit">Publikasikan</button>
+<button class="w-full border border-primary text-primary py-3 px-6 font-semibold hover:bg-primary hover:text-white transition-colors" type="button">Simpan Draf</button>
+<button class="w-full text-error text-center py-2 text-sm font-medium hover:underline" type="button">Batalkan Perubahan</button>
+</div>
+</div>
+</aside>
+<!-- Main Form Canvas -->
+<div class="col-span-9 space-y-16">
+<!-- 1. Informasi Dasar -->
+<section class="scroll-mt-32" id="informasi-dasar">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-px flex-grow bg-border-subtle"></div>
+<h2 class="font-headline-md text-headline-md whitespace-nowrap">01. Informasi Dasar</h2>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="col-span-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">NAMA CAGAR BUDAYA</label>
+<input class="w-full border-b-2 border-border-subtle bg-transparent py-4 focus:outline-none focus:border-heritage-gold-deep transition-colors text-headline-md font-headline-md" placeholder="Masukkan nama resmi cagar budaya..." type="text"/>
+</div>
+<div class="col-span-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">URL SLUG (AUTO-GENERATED)</label>
+<div class="flex items-center gap-2 text-on-surface-variant border-b border-border-subtle py-2">
+<span class="text-sm">bpk17.kemdikbud.go.id/cagar-budaya/</span>
+<input class="bg-transparent focus:outline-none flex-grow" type="text" value="candi-borobudur"/>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">PROVINSI</label>
+<select class="w-full border-b border-border-subtle bg-transparent py-3 focus:outline-none focus:border-heritage-gold-deep cursor-pointer">
+<option>Jawa Tengah</option>
+<option>D.I. Yogyakarta</option>
+<option>Jawa Timur</option>
+</select>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">KABUPATEN / KOTA</label>
+<select class="w-full border-b border-border-subtle bg-transparent py-3 focus:outline-none focus:border-heritage-gold-deep cursor-pointer">
+<option>Magelang</option>
+<option>Sleman</option>
+<option>Bantul</option>
+</select>
+</div>
+</div>
+</section>
+<!-- 2. Hero Section -->
+<section class="scroll-mt-32" id="hero-section">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-px flex-grow bg-border-subtle"></div>
+<h2 class="font-headline-md text-headline-md whitespace-nowrap">02. Hero Section</h2>
+</div>
+<div class="relative group aspect-video bg-surface-container-highest flex flex-col items-center justify-center border-2 border-dashed border-outline-variant hover:border-heritage-gold-deep transition-all cursor-pointer overflow-hidden rounded-lg">
+<div class="text-center p-12 transition-transform group-hover:scale-105 duration-500">
+<span class="material-symbols-outlined text-5xl text-on-surface-variant mb-4" data-icon="add_photo_alternate">add_photo_alternate</span>
+<p class="font-body-lg font-medium mb-2">Drag &amp; Drop Background Hero</p>
+<p class="text-sm text-on-surface-variant">Rekomendasi ukuran: 1920x1080px (Maks. 5MB)</p>
+</div>
+<!-- Preview Hidden initially -->
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<button class="bg-white text-black px-6 py-2 rounded-full font-bold" type="button">Ganti Gambar</button>
+</div>
+</div>
+</section>
+<!-- 3. Lokasi -->
+<section class="scroll-mt-32" id="lokasi">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-px flex-grow bg-border-subtle"></div>
+<h2 class="font-headline-md text-headline-md whitespace-nowrap">03. Lokasi</h2>
+</div>
+<div class="grid grid-cols-12 gap-8">
+<div class="col-span-4 space-y-6">
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">LATITUDE</label>
+<input class="w-full border-b border-border-subtle bg-transparent py-2 focus:border-heritage-gold-deep focus:outline-none" type="text" value="-7.607870"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">LONGITUDE</label>
+<input class="w-full border-b border-border-subtle bg-transparent py-2 focus:border-heritage-gold-deep focus:outline-none" type="text" value="110.203750"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant block mb-2">GOOGLE MAPS URL</label>
+<input class="w-full border-b border-border-subtle bg-transparent py-2 focus:border-heritage-gold-deep focus:outline-none" placeholder="Paste link maps di sini..." type="text"/>
+</div>
+</div>
+<div class="col-span-8">
+<div class="h-full min-h-[300px] bg-surface-container-high rounded-lg overflow-hidden border border-border-subtle relative">
+<div class="absolute inset-0 bg-gray-200 flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2" data-icon="map">map</span>
+<p class="text-sm font-medium">Map Preview</p>
+</div>
+</div>
+<iframe allowfullscreen="" class="relative z-10" height="100%" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.6713916298316!2d110.2015626!3d-7.6078703!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a8cf063f7d4d1%3A0x1b1d3d0f62e8317e!2sCandi%20Borobudur!5e0!3m2!1sid!2sid!4v1715400000000!5m2!1sid!2sid" style="border:0;" width="100%"></iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Deskripsi Rich Text -->
+<section class="scroll-mt-32" id="deskripsi">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-px flex-grow bg-border-subtle"></div>
+<h2 class="font-headline-md text-headline-md whitespace-nowrap">04. Penjelasan Cagar Budaya</h2>
+</div>
+<div class="border border-border-subtle rounded-lg overflow-hidden bg-white">
+<!-- Pseudo Editor Toolbar -->
+<div class="flex items-center gap-1 p-2 bg-surface-container-low border-b border-border-subtle overflow-x-auto">
+<button class="p-2 hover:bg-surface-container-high rounded" type="button"><span class="material-symbols-outlined" data-icon="format_bold">format_bold</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded" type="button"><span class="material-symbols-outlined" data-icon="format_italic">format_italic</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded" type="button"><span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded" type="button"><span class="material-symbols-outlined" data-icon="format_list_numbered">format_list_numbered</span></button>
+<div class="w-px h-6 bg-border-subtle mx-1"></div>
+<button class="p-2 hover:bg-surface-container-high rounded" type="button"><span class="material-symbols-outlined" data-icon="link">link</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded" type="button"><span class="material-symbols-outlined" data-icon="image">image</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded" type="button"><span class="material-symbols-outlined" data-icon="format_quote">format_quote</span></button>
+</div>
+<textarea class="w-full p-8 font-body-lg text-body-lg leading-relaxed focus:outline-none editor-min-h resize-none" placeholder="Tuliskan narasi sejarah dan detail penting cagar budaya..."></textarea>
+</div>
+</section>
+<!-- 5. Media & 3D Tour -->
+<section class="scroll-mt-32" id="media">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-px flex-grow bg-border-subtle"></div>
+<h2 class="font-headline-md text-headline-md whitespace-nowrap">05. Media &amp; 3D Tour</h2>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="font-label-caps text-label-caps text-on-surface-variant block">YOUTUBE VIDEO URL</label>
+<div class="relative group aspect-video bg-black rounded-lg overflow-hidden border border-border-subtle">
+<img class="w-full h-full object-cover opacity-60" data-alt="A cinematic cinematic wide shot of a majestic ancient Buddhist temple at sunrise, bathed in golden morning light. The temple's intricate stone carvings and multiple stupas are silhouetted against a soft purple and orange sky. The atmosphere is serene and timeless, capturing the spiritual essence of the site within a modern, clean digital museum interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZVqTdcDKYAzJ0ojVAm7K_VSRYTb6Yw3os39ZGaUs8wws_h1R1HQUAZHqC150O8BiEp16ZSO7uJfBOMZSr1Czio9MPjs3E-ld0fISLMUCh9LPb7cCBI8LUWJCj8LriuA31oj4L27RSITIVdfPDvxB-2N72FlliKLTd_bQp0Et7fnD09cyHmGV6uFTLNLU-4Y6MJAUN2T_sJ7-MgbY4vcJcf-EweBxthcRKZ4S094N4IFBA-QC1zCglUP1GoVtocPv3EXKkuFtj9uK0"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-white fill" data-icon="play_circle">play_circle</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+<input class="w-full bg-transparent border-b border-white/50 text-white text-sm focus:outline-none focus:border-white py-1" type="text" value="https://youtube.com/watch?v=id-video"/>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<label class="font-label-caps text-label-caps text-on-surface-variant block">SKETCHFAB 3D MODEL ID</label>
+<div class="aspect-video bg-surface-container-high rounded-lg flex flex-col items-center justify-center border border-border-subtle relative overflow-hidden group">
+<div class="text-center p-6 transition-all group-hover:scale-95">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2" data-icon="view_in_ar">view_in_ar</span>
+<p class="text-sm font-medium">3D Viewer Preview</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-surface-container/90 border-t border-border-subtle">
+<input class="w-full bg-transparent border-b border-on-surface/30 text-sm focus:outline-none focus:border-heritage-gold-deep py-1" placeholder="Contoh: a89d2c6..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Galeri Foto -->
+<section class="scroll-mt-32" id="galeri">
+<div class="flex items-center gap-4 mb-8">
+<div class="h-px flex-grow bg-border-subtle"></div>
+<h2 class="font-headline-md text-headline-md whitespace-nowrap">06. Galeri Foto</h2>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<!-- Upload Card -->
+<div class="aspect-square bg-surface-container flex flex-col items-center justify-center border-2 border-dashed border-outline-variant hover:border-heritage-gold-deep cursor-pointer transition-all rounded-lg order-last">
+<span class="material-symbols-outlined text-3xl mb-2" data-icon="add_circle">add_circle</span>
+<span class="text-xs font-bold uppercase tracking-tighter">Tambah Foto</span>
+</div>
+<!-- Photo Thumbnails -->
+<div class="aspect-square relative rounded-lg overflow-hidden group border border-border-subtle">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A detailed macro photograph of ornate stone relief carvings on an ancient Indonesian temple wall. The low-angled sunlight highlights the depth and texture of the volcanic rock, showcasing mythical figures and floral patterns. The color palette is composed of natural earthy grays and warm golden highlights, maintaining a premium museum aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD00yjoa9S2OXP1sWfYmNx_avFEQf7TVGlm042IkJt-x1-ym_tWfsZyJiwOQVBBTY7WPWUmtJx-HUx6CdMJh_Jremj9nH8skbIlAk4svqC-qjPJIygxGdGFe2HatL8GrOxv4jmME-HrRaNgEfdM50GW9oUyS95hM8Nok59rcKghPgky1ApnwTU2XpW_flVhWwum-yfSuxLmg7arBL_oM7g63xSBe9vVcw4ofpBgmrIhzvZPF07qmG5tvMJQ-CGFFAE-jeKeAx3VHw10"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
+<button class="p-2 bg-white rounded-full" type="button"><span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span></button>
+<button class="p-2 bg-error text-white rounded-full" type="button"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<div class="aspect-square relative rounded-lg overflow-hidden group border border-border-subtle">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="An atmospheric wide shot of a traditional Javanese pavilion or pendopo during the blue hour. The intricate teak wood structure is lit with warm, ambient lighting that casts long, elegant shadows on the polished floor. The scene is quiet and prestigious, emphasizing the architectural heritage within a high-end minimalist digital gallery context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZrX-H27PTUARmwjsEY8_-jWcCpkkvN_6fqbnfvaYscDGu_PVvlc2QrrR_cS7h8LBX2WLTNjcRKyIsmdw-Wh3EGZ7hw4Sa4Ke8Eaj_OgaYvOOjwAKtxDmUcLZZ0h6EEmL3ccRICzM0JnT-rwjPlwmOw4VH3tdn6-2NFIOmb6beVSaelWetxAfwLlBZHKC-seNX9LAtmiDXTijv-TQFeTXlP3Oz38kHRERfYw8eTPT7S0IsA3SdnuuEgPTdLNmiMf-aV9bqxBuwKdfz"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
+<button class="p-2 bg-white rounded-full" type="button"><span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span></button>
+<button class="p-2 bg-error text-white rounded-full" type="button"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+<div class="aspect-square relative rounded-lg overflow-hidden group border border-border-subtle">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A serene landscape featuring the towering spires of the Prambanan temple complex under a dramatic cloudy sky at dusk. The ancient stone structures are partially illuminated, creating a majestic and historic mood. The visual style is sophisticated and editorial, using a high-contrast palette of dark stones and soft, ethereal light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAxz87GhQ2w2vUs0VyFAMTf3uJdKFNClgBBVvCOpbX0EwAkovDrMUplhvSSD3lzY8dL37W5YgzVsrgeotJ_VVe-YVxLwpuLc1wcJHo9OgVEGYtDhc_Noq7-YCxwuK-LFEO8IE-PPrqi_UqoNlZnctZiogQ7UvwoYHLHN7AkGwkYzy-9U9PxGVgC0L_t3G7GO8-GfzcsDIsOHhkRj_FsvCPe0cDq2KIwKIk0fJ93KNOWWVeDadLC16K30XrfAo97IQxcl2y7USZnw5W"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center gap-2 transition-opacity">
+<button class="p-2 bg-white rounded-full" type="button"><span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span></button>
+<button class="p-2 bg-error text-white rounded-full" type="button"><span class="material-symbols-outlined text-sm" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Vertical spacing -->
+<div class="h-20"></div>
+</div>
+</form>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-desktop grid grid-cols-12 gap-gutter bg-tertiary dark:bg-primary-container border-t-2 border-heritage-gold-deep text-on-tertiary">
+<div class="col-span-12 md:col-span-5 space-y-6">
+<span class="font-headline-md text-headline-md text-heritage-gold-deep block">BPK XVII</span>
+<p class="font-body-md text-body-md opacity-70">© 2024 Balai Pelestarian Kebudayaan Wilayah XVII. Kementerian Kebudayaan Republik Indonesia.</p>
+</div>
+<div class="col-span-6 md:col-span-3 space-y-4">
+<span class="font-label-caps text-label-caps text-heritage-gold-deep">Navigasi Dasar</span>
+<ul class="space-y-2 opacity-80">
+<li><a class="hover:text-secondary transition-all" href="#">Kebijakan Privasi</a></li>
+<li><a class="hover:text-secondary transition-all" href="#">Syarat &amp; Ketentuan</a></li>
+<li><a class="hover:text-secondary transition-all" href="#">Peta Situs</a></li>
+</ul>
+</div>
+<div class="col-span-6 md:col-span-4 space-y-4 text-right">
+<span class="font-label-caps text-label-caps text-heritage-gold-deep">Hubungi Kami</span>
+<p class="opacity-80">Jl. Panembahan Senopati No. 1<br/>Yogyakarta, Indonesia</p>
+<div class="flex gap-4 justify-end mt-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-all" data-icon="mail">mail</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-all" data-icon="call">call</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary transition-all" data-icon="public">public</span>
+</div>
+</div>
+</footer>
+<!-- JS for micro-interactions -->
+<script>
+        // Simple scroll spy behavior for sidebar navigation
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('aside nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-secondary', 'font-bold', 'border-l', 'border-heritage-gold-deep', 'bg-surface-container-low');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.remove('text-on-surface-variant');
+                    link.classList.add('text-secondary', 'font-bold', 'border-l', 'border-heritage-gold-deep', 'bg-surface-container-low');
+                }
+            });
+        });
+
+        // Simple Drag & Drop Visuals
+        const dropZones = document.querySelectorAll('.group.aspect-video, .aspect-square');
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('drag-over');
+            });
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('drag-over');
+            });
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('drag-over');
+                alert('File upload process started...');
+            });
+        });
+    </script>
+</body></html>

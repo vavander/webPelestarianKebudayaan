@@ -1,0 +1,11 @@
+-- AlterTable
+ALTER TABLE "cagar_budaya" ALTER COLUMN "heroImage" DROP NOT NULL,
+ALTER COLUMN "latitude" DROP NOT NULL,
+ALTER COLUMN "longitude" DROP NOT NULL,
+ALTER COLUMN "shortDescription" DROP NOT NULL;
+
+-- AlterTable
+ALTER TABLE "opk" ALTER COLUMN "heroImage" DROP NOT NULL,
+ALTER COLUMN "latitude" DROP NOT NULL,
+ALTER COLUMN "longitude" DROP NOT NULL,
+ALTER COLUMN "shortDescription" DROP NOT NULL;

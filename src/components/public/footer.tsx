@@ -1,5 +1,27 @@
 import Link from "next/link";
-import { MaterialIcon } from "./material-icon";
+
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+      <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12Z" />
+    </svg>
+  );
+}
+function InstagramIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      className="h-5 w-5"
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 const INFO_LINKS = [
   { label: "Arsip Digital", href: "/explore" },
@@ -8,9 +30,12 @@ const INFO_LINKS = [
 ];
 
 const SOCIALS = [
-  { name: "public", label: "Situs" },
-  { name: "mail", label: "Email" },
-  { name: "share", label: "Bagikan" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/kp.kebudayaan_gorontalo/",
+    Icon: InstagramIcon,
+  },
+  { label: "Facebook", href: "#", Icon: FacebookIcon },
 ];
 
 export function Footer() {
@@ -26,15 +51,17 @@ export function Footer() {
           Republik Indonesia untuk wilayah XVII. Berkomitmen pada dokumentasi
           digital dan pelestarian fisik.
         </p>
-        <div className="flex gap-6">
+        <div className="flex gap-4">
           {SOCIALS.map((s) => (
             <a
-              key={s.name}
-              href="#"
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={s.label}
-              className="text-white/40 transition-colors hover:text-gold"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/60 transition-colors hover:border-gold hover:text-gold"
             >
-              <MaterialIcon name={s.name} className="text-[20px]" />
+              <s.Icon />
             </a>
           ))}
         </div>

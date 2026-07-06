@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Navbar } from "@/components/public/navbar";
 import { Footer } from "@/components/public/footer";
 import { MaterialIcon } from "@/components/public/material-icon";
+import { ShareButtons } from "@/components/public/share-buttons";
 import { getPublishedNewsBySlug } from "@/server/queries/news";
 import { incrementNewsViews } from "@/server/services/views";
 
@@ -13,6 +15,24 @@ const dateFmt = new Intl.DateTimeFormat("id-ID", {
   month: "long",
   year: "numeric",
 });
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const r = await getPublishedNewsBySlug(slug);
+  if (!r) return { title: "Tidak ditemukan" };
+  const description = r.description.slice(0, 160);
+  const images = r.image ? [r.image] : [];
+  return {
+    title: r.title,
+    description,
+    openGraph: { title: r.title, description, images, type: "article" },
+    twitter: { card: "summary_large_image", title: r.title, description, images },
+  };
+}
 
 export default async function BeritaDetailPage({
   params,
@@ -48,6 +68,9 @@ export default async function BeritaDetailPage({
             <div className="mt-4 flex items-center gap-2 text-white/80">
               <MaterialIcon name="calendar_today" className="text-sm" />
               <span>{dateFmt.format(r.date)}</span>
+            </div>
+            <div className="mt-6">
+              <ShareButtons title={r.title} />
             </div>
           </div>
         </section>

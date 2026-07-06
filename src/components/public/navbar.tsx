@@ -7,6 +7,7 @@ import { MaterialIcon } from "./material-icon";
 const NAV_LINKS = [
   { label: "Beranda", href: "/" },
   { label: "Jelajahi Warisan", href: "/explore" },
+  { label: "Peta", href: "/peta" },
   { label: "Tentang Kami", href: "/tentang" },
 ];
 

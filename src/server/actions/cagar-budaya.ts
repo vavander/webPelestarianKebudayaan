@@ -8,6 +8,7 @@ import { assertRole, ForbiddenError } from "@/lib/rbac";
 import { generateUniqueSlug } from "@/lib/slug";
 import { logActivity } from "@/server/services/activity-log";
 import { clientIp } from "@/server/services/request";
+import { notifySubscribers } from "@/server/services/email";
 import { parseStringArray } from "@/schemas/shared";
 import { cagarBudayaFormSchema } from "@/schemas/cagar-budaya.schema";
 
@@ -91,8 +92,19 @@ export async function createCagarBudayaAction(
     ipAddress: await clientIp(),
   });
 
+  if (isPublished) {
+    await notifySubscribers({
+      kind: "Cagar Budaya",
+      action: "baru",
+      title: created.title,
+      path: `/cagar-budaya/${slug}`,
+      excerpt: created.shortDescription,
+    });
+  }
+
   revalidatePath("/admin/cagar-budaya");
   revalidatePath("/cagar-budaya");
+  revalidatePath("/");
   redirect("/admin/cagar-budaya");
 }
 
@@ -157,8 +169,19 @@ export async function updateCagarBudayaAction(
     ipAddress: await clientIp(),
   });
 
+  if (d.status === "PUBLISHED") {
+    await notifySubscribers({
+      kind: "Cagar Budaya",
+      action: "diperbarui",
+      title: d.title,
+      path: `/cagar-budaya/${slug}`,
+      excerpt: d.shortDescription,
+    });
+  }
+
   revalidatePath("/admin/cagar-budaya");
   revalidatePath(`/cagar-budaya/${slug}`);
+  revalidatePath("/");
   redirect("/admin/cagar-budaya");
 }
 

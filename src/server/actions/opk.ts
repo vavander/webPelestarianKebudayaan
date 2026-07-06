@@ -8,6 +8,7 @@ import { assertRole, ForbiddenError } from "@/lib/rbac";
 import { generateUniqueSlug } from "@/lib/slug";
 import { logActivity } from "@/server/services/activity-log";
 import { clientIp } from "@/server/services/request";
+import { notifySubscribers } from "@/server/services/email";
 import { parseStringArray } from "@/schemas/shared";
 import { opkFormSchema } from "@/schemas/opk.schema";
 import type { ContentFormState } from "./cagar-budaya";
@@ -90,8 +91,19 @@ export async function createOpkAction(
     ipAddress: await clientIp(),
   });
 
+  if (isPublished) {
+    await notifySubscribers({
+      kind: "OPK",
+      action: "baru",
+      title: created.title,
+      path: `/opk/${slug}`,
+      excerpt: created.shortDescription,
+    });
+  }
+
   revalidatePath("/admin/opk");
   revalidatePath("/opk");
+  revalidatePath("/");
   redirect("/admin/opk");
 }
 
@@ -157,8 +169,19 @@ export async function updateOpkAction(
     ipAddress: await clientIp(),
   });
 
+  if (d.status === "PUBLISHED") {
+    await notifySubscribers({
+      kind: "OPK",
+      action: "diperbarui",
+      title: d.title,
+      path: `/opk/${slug}`,
+      excerpt: d.shortDescription,
+    });
+  }
+
   revalidatePath("/admin/opk");
   revalidatePath(`/opk/${slug}`);
+  revalidatePath("/");
   redirect("/admin/opk");
 }
 

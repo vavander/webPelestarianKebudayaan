@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { MaterialIcon } from "./material-icon";
+import { ShareButtons } from "./share-buttons";
 import {
   youtubeEmbedUrl,
   sketchfabEmbedUrl,
@@ -92,6 +93,9 @@ export function HeritageDetail(props: HeritageDetailData) {
                 <span>{location}</span>
               </div>
             ) : null}
+            <div className="mt-6">
+              <ShareButtons title={title} />
+            </div>
           </div>
         </div>
       </section>

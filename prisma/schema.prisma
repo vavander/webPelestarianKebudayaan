@@ -167,6 +167,15 @@ model News {
   @@map("news")
 }
 
+// Newsletter subscribers — receive email when new content is published.
+model Subscriber {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("subscribers")
+}
+
 // A gallery image belonging to exactly one CagarBudaya OR one OPK. `order`
 // controls display sequence. Rows cascade-delete with their parent content.
 model GalleryImage {

@@ -8,6 +8,7 @@ import { assertRole, ForbiddenError } from "@/lib/rbac";
 import { generateUniqueSlug } from "@/lib/slug";
 import { logActivity } from "@/server/services/activity-log";
 import { clientIp } from "@/server/services/request";
+import { notifySubscribers } from "@/server/services/email";
 import { newsFormSchema } from "@/schemas/news.schema";
 import type { ContentFormState } from "./cagar-budaya";
 
@@ -67,6 +68,16 @@ export async function createNewsAction(
     ipAddress: await clientIp(),
   });
 
+  if (d.status === "PUBLISHED") {
+    await notifySubscribers({
+      kind: "Berita",
+      action: "baru",
+      title: created.title,
+      path: `/berita/${slug}`,
+      excerpt: created.description.slice(0, 160),
+    });
+  }
+
   revalidatePath("/admin/berita");
   revalidatePath("/");
   redirect("/admin/berita");
@@ -121,6 +132,16 @@ export async function updateNewsAction(
     description: `Memperbarui berita "${d.title}"`,
     ipAddress: await clientIp(),
   });
+
+  if (d.status === "PUBLISHED") {
+    await notifySubscribers({
+      kind: "Berita",
+      action: "diperbarui",
+      title: d.title,
+      path: `/berita/${slug}`,
+      excerpt: d.description.slice(0, 160),
+    });
+  }
 
   revalidatePath("/admin/berita");
   revalidatePath("/");

@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/public/navbar";
 import { NewsCarousel } from "@/components/public/news-carousel";
-import { HeritageExplorer } from "@/components/public/heritage-explorer";
+import { HeritageCompact } from "@/components/public/heritage-compact";
+import { InstagramFeed } from "@/components/public/instagram-feed";
 import { NewsletterSection } from "@/components/public/newsletter-section";
 import { Footer } from "@/components/public/footer";
 import type { HeritageItem } from "@/lib/mock/heritage";
@@ -59,11 +60,21 @@ export default async function HomePage() {
       <Navbar />
       <main className="pt-16">
         {newsItems.length > 0 && <NewsCarousel items={newsItems} />}
-        <HeritageExplorer
-          cagarBudaya={cagarBudaya}
-          opk={opkItems}
-          showSearch={false}
-        />
+        <section className="mx-auto max-w-container-max px-margin-mobile py-stack-md lg:px-margin-desktop">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <HeritageCompact cagarBudaya={cagarBudaya} opk={opkItems} />
+            </div>
+            <div className="lg:col-span-5">
+              <div className="mb-5 flex items-end border-b border-[#E6E6E6] pb-3">
+                <h2 className="font-serif text-2xl font-semibold text-[#1a1c1c]">
+                  Ikuti Kami
+                </h2>
+              </div>
+              <InstagramFeed />
+            </div>
+          </div>
+        </section>
         <NewsletterSection />
       </main>
       <Footer />

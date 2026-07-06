@@ -18,9 +18,18 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Kantor Pelestarian Kebudayaan Gorontalo",
+  metadataBase: new URL(process.env.AUTH_URL || "http://localhost:3000"),
+  title: {
+    default: "Kantor Pelestarian Kebudayaan Gorontalo",
+    template: "%s — Kantor Pelestarian Kebudayaan Gorontalo",
+  },
   description:
-    "Platform pengelolaan Cagar Budaya dan Objek Pemajuan Kebudayaan (OPK) Wilayah XVII.",
+    "Platform pelestarian Cagar Budaya dan Objek Pemajuan Kebudayaan (OPK) Gorontalo.",
+  openGraph: {
+    siteName: "Kantor Pelestarian Kebudayaan Gorontalo",
+    locale: "id_ID",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
